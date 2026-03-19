@@ -1,0 +1,85 @@
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { AuthService } from '../../services/auth';
+import { Common, I18N } from '../../constants/app.const';
+
+export interface OtpDialogData {
+  email: string;
+}
+
+@Component({
+  selector: 'app-otp-dialog',
+  templateUrl: './otp-dialog.html',
+  styleUrl: './otp-dialog.scss',
+  standalone: true,
+  imports: [
+    ReactiveFormsModule,
+    MatDialogModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    TranslateModule
+  ]
+})
+export class OtpDialogComponent implements OnInit, OnDestroy {
+  form: FormGroup;
+  errorMessage = Common.EMPTY_SRING;
+  countdown = 60;
+  canResend = false;
+  protected readonly I18N = I18N;
+  private timer: ReturnType<typeof setInterval> | null = null;
+
+  constructor(
+    private readonly fb: FormBuilder,
+    private readonly auth: AuthService,
+    private readonly translate: TranslateService,
+    private readonly dialogRef: MatDialogRef<OtpDialogComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: OtpDialogData
+  ) {
+    this.form = this.fb.group({
+      otp: [Common.INPUT_DEFAULT_VALUE_EMPTY, [Validators.required, Validators.minLength(6), Validators.maxLength(6)]]
+    });
+  }
+
+  ngOnInit() {
+    this.startCountdown();
+  }
+
+  ngOnDestroy() {
+    if (this.timer) clearInterval(this.timer);
+  }
+
+  private startCountdown() {
+    this.countdown = 60;
+    this.canResend = false;
+    this.timer = setInterval(() => {
+      this.countdown--;
+      if (this.countdown === 0) {
+        this.canResend = true;
+        clearInterval(this.timer!);
+      }
+    }, 1000);
+  }
+
+  onVerify() {
+    if (this.form.valid) {
+      this.errorMessage = Common.EMPTY_SRING;
+      this.auth.verifyOtp(this.data.email, this.form.value.otp).subscribe({
+        next: () => this.dialogRef.close(true),
+        error: (err) => this.errorMessage = err.error?.message ?? this.translate.instant(I18N.MESSAGE.ERROR.OTP_INVALID)
+      });
+    }
+  }
+
+  onResend() {
+    this.auth.resendOtp(this.data.email).subscribe({
+      next: () => this.startCountdown(),
+      error: (err) => this.errorMessage = err.error?.message ?? this.translate.instant(I18N.MESSAGE.ERROR.OTP_RESEND_FAILED)
+    });
+  }
+}

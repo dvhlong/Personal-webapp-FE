@@ -1,0 +1,44 @@
+{
+  "MESSAGE": {
+    "QUESTION": {},
+    "INFO": {},
+    "ERROR": {
+      "EMAIL_INVALID": "Invalid email",
+      "LOGIN_FAILED": "Username or password is incorrect",
+      "REGISTER_FAILED": "Registration failed",
+      "PASSWORD_MIN_LENGTH": "Password must be at least 8 characters",
+      "PASSWORD_MISMATCH": "Passwords do not match",
+      "OTP_INVALID": "Invalid OTP code",
+      "OTP_LENGTH": "OTP code must be 6 characters",
+      "OTP_RESEND_FAILED": "Failed to resend OTP code"
+    }
+  },
+  "LOGIN": {
+    "TITLE": "Login",
+    "EMAIL": "Email",
+    "PASSWORD": "Password",
+    "PASSWORD_PLACEHOLDER": "Type password",
+    "SUBMIT": "Login",
+    "REGISTER": "Register",
+    "FORGOT_PASSWORD": "Forgot password?"
+  },
+  "REGISTER": {
+    "TITLE": "Register",
+    "EMAIL": "Email",
+    "PASSWORD": "Password",
+    "PASSWORD_PLACEHOLDER": "Enter password",
+    "CONFIRM_PASSWORD": "Confirm password",
+    "CONFIRM_PASSWORD_PLACEHOLDER": "Re-enter password",
+    "SUBMIT": "Register",
+    "LOGIN": "Already have an account? Login"
+  },
+  "OTP": {
+    "TITLE": "OTP Confirmation",
+    "SUBTITLE": "OTP code has been sent to {{email}}",
+    "CODE": "OTP Code",
+    "SUBMIT": "Confirm",
+    "CANCEL": "Cancel",
+    "RESEND": "Resend OTP",
+    "RESEND_COUNTDOWN": "Resend after {{seconds}}s"
+  }
+}

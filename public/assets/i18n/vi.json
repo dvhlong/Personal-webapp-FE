@@ -1,0 +1,44 @@
+{
+  "MESSAGES": {
+    "QUESTION": {},
+    "INFO": {},
+    "ERROR": {
+      "EMAIL_INVALID": "Email không hợp lệ",
+      "LOGIN_FAILED": "Tên đăng nhập hoặc mật khẩu không đúng",
+      "REGISTER_FAILED": "Đăng ký thất bại",
+      "PASSWORD_MIN_LENGTH": "Mật khẩu phải có ít nhất 8 ký tự",
+      "PASSWORD_MISMATCH": "Mật khẩu không khớp",
+      "OTP_INVALID": "Mã OTP không hợp lệ",
+      "OTP_LENGTH": "Mã OTP phải có 6 ký tự",
+      "OTP_RESEND_FAILED": "Gửi lại mã OTP thất bại"
+    }
+  },
+  "LOGIN": {
+    "TITLE": "Đăng nhập",
+    "EMAIL": "Email",
+    "PASSWORD": "Mật khẩu",
+    "PASSWORD_PLACEHOLDER": "Nhập mật khẩu",
+    "SUBMIT": "Đăng nhập",
+    "REGISTER": "Đăng ký",
+    "FORGOT_PASSWORD": "Quên mật khẩu?"
+  },
+  "REGISTER": {
+    "TITLE": "Đăng ký",
+    "EMAIL": "Email",
+    "PASSWORD": "Mật khẩu",
+    "PASSWORD_PLACEHOLDER": "Nhập mật khẩu",
+    "CONFIRM_PASSWORD": "Xác nhận mật khẩu",
+    "CONFIRM_PASSWORD_PLACEHOLDER": "Nhập lại mật khẩu",
+    "SUBMIT": "Đăng ký",
+    "LOGIN": "Đã có tài khoản? Đăng nhập"
+  },
+  "OTP": {
+    "TITLE": "Xác nhận OTP",
+    "SUBTITLE": "Mã OTP đã được gửi tới {{email}}",
+    "CODE": "Mã OTP",
+    "SUBMIT": "Xác nhận",
+    "CANCEL": "Hủy",
+    "RESEND": "Gửi lại mã",
+    "RESEND_COUNTDOWN": "Gửi lại sau {{seconds}}s"
+  }
+}
