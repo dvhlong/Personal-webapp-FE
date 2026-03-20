@@ -11,13 +11,11 @@
         <mat-error>{{ I18N.MESSAGE.ERROR.OTP_LENGTH | translate }}</mat-error>
       }
     </mat-form-field>
-
     @if (errorMessage) {
       <mat-error>{{ errorMessage }}</mat-error>
     }
   </form>
 </mat-dialog-content>
-
 <mat-dialog-actions align="end">
   <button mat-stroked-button [disabled]="!canResend" (click)="onResend()">
     @if (canResend) {

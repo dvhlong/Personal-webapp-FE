@@ -1,5 +1,5 @@
 {
-  "MESSAGES": {
+  "MESSAGE": {
     "QUESTION": {},
     "INFO": {},
     "ERROR": {
@@ -25,6 +25,8 @@
   "REGISTER": {
     "TITLE": "登録",
     "EMAIL": "メールアドレス",
+    "NAME": "フルネーム",
+    "NAME_PLACEHOLDER": "フルネームを入力",
     "PASSWORD": "パスワード",
     "PASSWORD_PLACEHOLDER": "パスワードを入力",
     "CONFIRM_PASSWORD": "パスワードの確認",

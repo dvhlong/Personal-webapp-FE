@@ -6,6 +6,13 @@
 
     <mat-card-content>
       <form [formGroup]="form" (ngSubmit)="onRegister()">
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ I18N.REGISTER.NAME | translate }}</mat-label>
+          <input matInput formControlName="name" placeholder="{{ I18N.REGISTER.NAME_PLACEHOLDER | translate }}">
+          <mat-icon matSuffix>person</mat-icon>
+        </mat-form-field>
+
         <mat-form-field appearance="outline">
           <mat-label>{{ I18N.REGISTER.EMAIL | translate }}</mat-label>
           <input matInput formControlName="email" type="email" placeholder="example@email.com">

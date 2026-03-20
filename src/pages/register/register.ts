@@ -54,6 +54,7 @@ export class RegisterComponent {
     private readonly dialog: MatDialog
   ) {
     this.form = this.fb.group({
+      name: [Common.INPUT_DEFAULT_VALUE_EMPTY, Validators.required],
       email: [Common.INPUT_DEFAULT_VALUE_EMPTY, [Validators.required, Validators.email]],
       password: [Common.INPUT_DEFAULT_VALUE_EMPTY, [Validators.required, Validators.minLength(8)]],
       confirmPassword: [Common.INPUT_DEFAULT_VALUE_EMPTY, Validators.required]
@@ -63,7 +64,11 @@ export class RegisterComponent {
   onRegister() {
     if (this.form.valid) {
       this.errorMessage = Common.EMPTY_SRING;
-      this.auth.register(this.form.value.email, this.form.value.password).subscribe({
+      this.auth.register(
+        this.form.value.name,
+        this.form.value.email,
+        this.form.value.password
+      ).subscribe({
         next: () => {
           const dialogRef = this.dialog.open(OtpDialogComponent, {
             width: '400px',

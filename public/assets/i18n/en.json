@@ -25,6 +25,8 @@
   "REGISTER": {
     "TITLE": "Register",
     "EMAIL": "Email",
+    "NAME": "Full name",
+    "NAME_PLACEHOLDER": "Enter full name",
     "PASSWORD": "Password",
     "PASSWORD_PLACEHOLDER": "Enter password",
     "CONFIRM_PASSWORD": "Confirm password",

@@ -1,4 +1,4 @@
-import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -39,6 +39,7 @@ export class OtpDialogComponent implements OnInit, OnDestroy {
     private readonly auth: AuthService,
     private readonly translate: TranslateService,
     private readonly dialogRef: MatDialogRef<OtpDialogComponent>,
+    private readonly cdr: ChangeDetectorRef,
     @Inject(MAT_DIALOG_DATA) public data: OtpDialogData
   ) {
     this.form = this.fb.group({
@@ -59,9 +60,11 @@ export class OtpDialogComponent implements OnInit, OnDestroy {
     this.canResend = false;
     this.timer = setInterval(() => {
       this.countdown--;
+      this.cdr.detectChanges();
       if (this.countdown === 0) {
         this.canResend = true;
         clearInterval(this.timer!);
+        this.cdr.detectChanges();
       }
     }, 1000);
   }
@@ -71,7 +74,10 @@ export class OtpDialogComponent implements OnInit, OnDestroy {
       this.errorMessage = Common.EMPTY_SRING;
       this.auth.verifyOtp(this.data.email, this.form.value.otp).subscribe({
         next: () => this.dialogRef.close(true),
-        error: (err) => this.errorMessage = err.error?.message ?? this.translate.instant(I18N.MESSAGE.ERROR.OTP_INVALID)
+        error: (err) => {
+          this.errorMessage = err.error?.message ?? this.translate.instant(I18N.MESSAGE.ERROR.OTP_INVALID)
+          this.cdr.detectChanges();
+        }
       });
     }
   }

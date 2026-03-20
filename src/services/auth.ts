@@ -47,8 +47,8 @@ export class AuthService {
     return document.cookie.split('; ').find(r => r.startsWith(`${name}=`))?.split('=')[1] ?? '';
   }
 
-  register(email: string, password: string) {
-    return this.api.post<LoginResponse>(API.END_POINT.REGISTER, { email, password });
+  register(name: string, email: string, password: string) {
+    return this.api.post<LoginResponse>(API.END_POINT.REGISTER, { name, email, password });
   }
 
   verifyOtp(email: string, otp: string) {

@@ -1,5 +1,5 @@
 {
-  "MESSAGES": {
+  "MESSAGE": {
     "QUESTION": {},
     "INFO": {},
     "ERROR": {
@@ -25,6 +25,8 @@
   "REGISTER": {
     "TITLE": "Đăng ký",
     "EMAIL": "Email",
+    "NAME": "Họ và tên",
+    "NAME_PLACEHOLDER": "Nhập họ và tên",
     "PASSWORD": "Mật khẩu",
     "PASSWORD_PLACEHOLDER": "Nhập mật khẩu",
     "CONFIRM_PASSWORD": "Xác nhận mật khẩu",
