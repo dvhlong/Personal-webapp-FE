@@ -9,6 +9,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { Common, ROUTES, I18N } from '../../constants/app.const';
 import { AuthService } from '../../services/auth';
+import { MessageTranslateService } from '../../services/message';
+import { BaseComponent } from '../../components/base/base';
 
 @Component({
   selector: 'app-login',
@@ -25,18 +27,21 @@ import { AuthService } from '../../services/auth';
     TranslateModule
   ]
 })
-export class LoginComponent {
+export class LoginComponent extends BaseComponent{
   form: FormGroup;
   hidePassword = true;
-  errorMessage = Common.EMPTY_SRING
-  protected readonly I18N = I18N;
 
   constructor(
     private readonly fb: FormBuilder,
     private readonly router: Router,
     private readonly auth: AuthService,
-    private readonly translate: TranslateService
+    translate: TranslateService,
+    messageService: MessageTranslateService
   ) {
+    super(
+      translate,
+      messageService
+    );
     this.form = this.fb.group({
       email: [Common.INPUT_DEFAULT_VALUE_EMPTY, [Validators.required, Validators.email]],
       password: [Common.INPUT_DEFAULT_VALUE_EMPTY, Validators.required]
@@ -45,10 +50,12 @@ export class LoginComponent {
 
   onLogin() {
     if (this.form.valid) {
-      this.errorMessage = '';
+      this.errorMessage = Common.EMPTY_SRING;
       this.auth.login(this.form.value.email, this.form.value.password).subscribe({
         next: () => void this.router.navigate([ROUTES.HOME]),
-        error: (err) => this.errorMessage = err.error?.message ?? this.translate.instant(I18N.MESSAGE.ERROR.LOGIN_FAILED)
+        error: (err) => {
+          this.handleApiError(err, I18N.MESSAGE.ERROR.LOGIN_FAILED);
+        }
       });
     }
   }

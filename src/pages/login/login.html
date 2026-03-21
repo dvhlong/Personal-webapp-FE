@@ -10,8 +10,8 @@
           <mat-label>{{ I18N.LOGIN.EMAIL | translate }}</mat-label>
           <input matInput formControlName="email" type="email" placeholder="example@email.com">
           <mat-icon matSuffix>email</mat-icon>
-          @if (form.get('email')?.hasError('email')) {
-            <mat-error>{{ I18N.MESSAGE.ERROR.EMAIL_INVALID | translate }}</mat-error>
+          @if (form.get('email')?.invalid && form.get('email')?.touched) {
+            <mat-error>{{ getFieldError('email') }}</mat-error>
           }
         </mat-form-field>
 

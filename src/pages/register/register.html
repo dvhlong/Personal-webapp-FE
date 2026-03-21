@@ -17,8 +17,8 @@
           <mat-label>{{ I18N.REGISTER.EMAIL | translate }}</mat-label>
           <input matInput formControlName="email" type="email" placeholder="example@email.com">
           <mat-icon matSuffix>email</mat-icon>
-          @if (form.get('email')?.hasError('email')) {
-            <mat-error>{{ I18N.MESSAGE.ERROR.EMAIL_INVALID | translate }}</mat-error>
+          @if (form.get('email')?.invalid && form.get('email')?.touched) {
+            <mat-error>{{ getFieldError('email') }}</mat-error>
           }
         </mat-form-field>
 
@@ -28,8 +28,8 @@
           <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
             <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
           </button>
-          @if (form.get('password')?.hasError('minlength')) {
-            <mat-error>{{ I18N.MESSAGE.ERROR.PASSWORD_MIN_LENGTH | translate }}</mat-error>
+          @if (form.get('password')?.invalid && form.get('password')?.touched) {
+            <mat-error>{{ getFieldError('password') }}</mat-error>
           }
         </mat-form-field>
 
@@ -39,8 +39,8 @@
           <button mat-icon-button matSuffix type="button" (click)="hideConfirmPassword = !hideConfirmPassword">
             <mat-icon>{{ hideConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
           </button>
-          @if (form.hasError('passwordMismatch') && form.get('confirmPassword')?.touched) {
-            <mat-error>{{ I18N.MESSAGE.ERROR.PASSWORD_MISMATCH | translate }}</mat-error>
+          @if (form.get('confirmPassword')?.invalid && form.get('confirmPassword')?.touched) {
+            <mat-error>{{ getFieldError('confirmPassword') }}</mat-error>
           }
         </mat-form-field>
 

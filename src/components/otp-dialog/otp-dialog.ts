@@ -7,6 +7,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { AuthService } from '../../services/auth';
 import { Common, I18N } from '../../constants/app.const';
+import { MessageTranslateService } from '../../services/message';
+import { BaseComponent } from '../base/base';
 
 export interface OtpDialogData {
   email: string;
@@ -26,22 +28,25 @@ export interface OtpDialogData {
     TranslateModule
   ]
 })
-export class OtpDialogComponent implements OnInit, OnDestroy {
+export class OtpDialogComponent extends BaseComponent implements OnInit, OnDestroy {
   form: FormGroup;
-  errorMessage = Common.EMPTY_SRING;
   countdown = 60;
   canResend = false;
-  protected readonly I18N = I18N;
   private timer: ReturnType<typeof setInterval> | null = null;
 
   constructor(
     private readonly fb: FormBuilder,
     private readonly auth: AuthService,
-    private readonly translate: TranslateService,
     private readonly dialogRef: MatDialogRef<OtpDialogComponent>,
     private readonly cdr: ChangeDetectorRef,
+    translate: TranslateService,
+    messageService: MessageTranslateService,
     @Inject(MAT_DIALOG_DATA) public data: OtpDialogData
   ) {
+    super(
+      translate,
+      messageService
+    );
     this.form = this.fb.group({
       otp: [Common.INPUT_DEFAULT_VALUE_EMPTY, [Validators.required, Validators.minLength(6), Validators.maxLength(6)]]
     });
@@ -75,7 +80,7 @@ export class OtpDialogComponent implements OnInit, OnDestroy {
       this.auth.verifyOtp(this.data.email, this.form.value.otp).subscribe({
         next: () => this.dialogRef.close(true),
         error: (err) => {
-          this.errorMessage = err.error?.message ?? this.translate.instant(I18N.MESSAGE.ERROR.OTP_INVALID)
+          this.handleApiError(err, I18N.MESSAGE.ERROR.OTP_INVALID);
           this.cdr.detectChanges();
         }
       });

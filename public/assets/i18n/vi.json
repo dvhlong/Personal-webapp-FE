@@ -4,13 +4,19 @@
     "INFO": {},
     "ERROR": {
       "EMAIL_INVALID": "Email không hợp lệ",
+      "EMAIL_EXISTS:": "Email đã được sử dụng",
+      "EMAIL_NOT_FOUND": "Email không tìm thấy",
       "LOGIN_FAILED": "Tên đăng nhập hoặc mật khẩu không đúng",
       "REGISTER_FAILED": "Đăng ký thất bại",
-      "PASSWORD_MIN_LENGTH": "Mật khẩu phải có ít nhất 8 ký tự",
       "PASSWORD_MISMATCH": "Mật khẩu không khớp",
+      "OTP_EXPIRED": "Mã OTP đã hết hạn",
+      "OTP_SESSION_EXPIRED": "Phiên đăng ký đã hết hạn, vui lòng đăng ký lại",
       "OTP_INVALID": "Mã OTP không hợp lệ",
-      "OTP_LENGTH": "Mã OTP phải có 6 ký tự",
-      "OTP_RESEND_FAILED": "Gửi lại mã OTP thất bại"
+      "OTP_INVALID_CUSTOM": "Mã OTP không hợp lệ cho email {{email}}",
+      "OTP_RESEND_FAILED": "Gửi lại mã OTP thất bại",
+      "REQUIRED": "{{field}} không được để trống",
+      "EQUAL_LENGTH": "{{field}} phải có đúng {{min}} ký tự",
+      "MIN_LENGTH": "{{field}} phải có ít nhất {{min}} ký tự"
     }
   },
   "LOGIN": {

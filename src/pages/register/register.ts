@@ -11,18 +11,8 @@ import { Common, ROUTES, I18N } from '../../constants/app.const';
 import { AuthService } from '../../services/auth';
 import { MatDialog } from '@angular/material/dialog';
 import { OtpDialogComponent } from '../../components/otp-dialog/otp-dialog';
-
-function passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
-  const password = control.get('password')?.value;
-  const confirmPassword = control.get('confirmPassword')?.value;
-  if (password !== confirmPassword) {
-    control.get('confirmPassword')?.setErrors({ passwordMismatch: true });
-    return { passwordMismatch: true };
-  }
-
-  control.get('confirmPassword')?.setErrors(null);
-  return null;
-}
+import { MessageTranslateService } from '../../services/message';
+import { BaseComponent } from '../../components/base/base';
 
 @Component({
   selector: 'app-register',
@@ -39,20 +29,23 @@ function passwordMatchValidator(control: AbstractControl): ValidationErrors | nu
     TranslateModule
   ]
 })
-export class RegisterComponent {
+export class RegisterComponent extends BaseComponent {
   form: FormGroup;
   hidePassword = true;
   hideConfirmPassword = true;
-  errorMessage = Common.EMPTY_SRING;
-  protected readonly I18N = I18N;
 
   constructor(
     private readonly fb: FormBuilder,
     private readonly router: Router,
     private readonly auth: AuthService,
-    private readonly translate: TranslateService,
-    private readonly dialog: MatDialog
+    private readonly dialog: MatDialog,
+    translate: TranslateService,
+    messageService: MessageTranslateService
   ) {
+    super(
+      translate,
+      messageService
+    );
     this.form = this.fb.group({
       name: [Common.INPUT_DEFAULT_VALUE_EMPTY, Validators.required],
       email: [Common.INPUT_DEFAULT_VALUE_EMPTY, [Validators.required, Validators.email]],
@@ -79,7 +72,9 @@ export class RegisterComponent {
             if (success) void this.router.navigate([ROUTES.LOGIN]);
           });
         },
-        error: (err) => this.errorMessage = err.error?.message ?? this.translate.instant(I18N.MESSAGE.ERROR.REGISTER_FAILED)
+        error: (err) => {
+          this.handleApiError(err, I18N.MESSAGE.ERROR.REGISTER_FAILED);
+        }
       });
     }
   }
@@ -87,4 +82,16 @@ export class RegisterComponent {
   navigateToLogin() {
     this.router.navigate([ROUTES.LOGIN]);
   }
+}
+
+function passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
+  const password = control.get('password')?.value;
+  const confirmPassword = control.get('confirmPassword')?.value;
+  if (password !== confirmPassword) {
+    control.get('confirmPassword')?.setErrors({ passwordMismatch: true });
+    return { passwordMismatch: true };
+  }
+
+  control.get('confirmPassword')?.setErrors(null);
+  return null;
 }
