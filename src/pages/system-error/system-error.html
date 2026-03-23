@@ -1,0 +1,22 @@
+<div class="system-error-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-icon color="warn">error</mat-icon>
+      <mat-card-title>{{ I18N.SYSTEM_ERROR.TITLE | translate }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p>{{ I18N.SYSTEM_ERROR.MESSAGE | translate }}</p>
+      <p>{{ I18N.SYSTEM_ERROR.CONTACT | translate }}</p>
+      <ul>
+        <li>{{ I18N.SYSTEM_ERROR.NAME | translate }}: <strong>Doan Van Hoang Long</strong></li>
+        <li>{{ I18N.SYSTEM_ERROR.EMAIL | translate }}: <strong>long59915@gmail.com</strong></li>
+        <li>{{ I18N.SYSTEM_ERROR.PHONE | translate }}: <strong>(+1) 720 675-5872</strong></li>
+      </ul>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-raised-button color="primary" (click)="navigateToLogin()">
+        {{ I18N.SYSTEM_ERROR.BACK_TO_LOGIN | translate }}
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>

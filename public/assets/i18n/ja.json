@@ -1,0 +1,63 @@
+{
+  "MESSAGE": {
+    "QUESTION": {},
+    "INFO": {},
+    "ERROR": {
+      "EMAIL_INVALID": "電子メールが無効です",
+      "EMAIL_EXISTS": "このメールアドレスはすでに使用されています",
+      "EMAIL_NOT_FOUND": "メールアドレスが見つかりません",
+      "LOGIN_FAILED": "ユーザー名またはパスワードが正しくありません",
+      "REGISTER_FAILED": "登録に失敗しました",
+      "PASSWORD_MISMATCH": "パスワードが一致しません",
+      "OTP_EXPIRED": "OTPの有効期限が切れました",
+      "OTP_SESSION_EXPIRED": "登録セッションの有効期限が切れました。再度登録してください",
+      "OTP_INVALID": "OTPコードが無効です",
+      "OTP_INVALID_CUSTOM": "{{email}}のOTPが無効です",
+      "OTP_RESEND_FAILED": "OTPコードの再送信に失敗しました",
+      "REQUIRED": "{{field}}を空にすることはできません",
+      "EQUAL_LENGTH": "{{field}}はちょうど{{min}}文字でなければなりません",
+      "MIN_LENGTH": "{{field}}は少なくとも{{min}}文字でなければなりません"
+    }
+  },
+  "LOGIN": {
+    "TITLE": "ログイン",
+    "EMAIL": "電子メール",
+    "PASSWORD": "パスワード",
+    "PASSWORD_PLACEHOLDER": "パスワードを入力してください",
+    "SUBMIT": "ログイン",
+    "REGISTER": "登録する",
+    "FORGOT_PASSWORD": "パスワードをお忘れですか？"
+  },
+  "REGISTER": {
+    "TITLE": "登録",
+    "EMAIL": "メールアドレス",
+    "NAME": "フルネーム",
+    "NAME_PLACEHOLDER": "フルネームを入力",
+    "PASSWORD": "パスワード",
+    "PASSWORD_PLACEHOLDER": "パスワードを入力",
+    "CONFIRM_PASSWORD": "パスワードの確認",
+    "CONFIRM_PASSWORD_PLACEHOLDER": "パスワードを再入力",
+    "SUBMIT": "登録",
+    "LOGIN": "すでにアカウントをお持ちですか？ログイン",
+    "SUCCESS_TITLE": "登録成功",
+    "SUCESSS_MESSAGE": "登録成功しました。ログインしてください"
+  },
+  "OTP": {
+    "TITLE": "OTP確認",
+    "SUBTITLE": "OTPコードは{{email}}に送信されました",
+    "CODE": "OTPコード",
+    "SUBMIT": "確認",
+    "CANCEL": "キャンセル",
+    "RESEND": "OTPを再送信",
+    "RESEND_COUNTDOWN": "{{seconds}}秒後に再送信"
+  },
+  "SYSTEM_ERROR": {
+    "TITLE": "システムエラー",
+    "MESSAGE": "システムに問題が発生しています。サポートにお問い合わせください。",
+    "CONTACT": "連絡先情報：",
+    "NAME": "フルネーム",
+    "EMAIL": "メールアドレス",
+    "PHONE": "電話番号",
+    "BACK_TO_LOGIN": "ログインに戻る"
+  }
+}

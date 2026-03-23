@@ -1,0 +1,45 @@
+<div class="login-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>{{ I18N.LOGIN.TITLE | translate }}</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="onLogin()">
+        <mat-form-field appearance="outline">
+          <mat-label>{{ I18N.LOGIN.EMAIL | translate }}</mat-label>
+          <input matInput formControlName="email" type="email" placeholder="example@email.com">
+          <mat-icon matSuffix>email</mat-icon>
+          @if (form.get('email')?.invalid && form.get('email')?.touched) {
+            <mat-error>{{ getFieldError('email', I18N.LOGIN.EMAIL) }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ I18N.LOGIN.PASSWORD | translate }}</mat-label>
+          <input matInput formControlName="password" [type]="hidePassword ? 'password' : 'text'" placeholder="{{ I18N.LOGIN.PASSWORD_PLACEHOLDER | translate }}">
+          <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          @if (form.get('password')?.invalid && form.get('password')?.touched) {
+            <mat-error>{{ getFieldError('password', I18N.LOGIN.PASSWORD) }}</mat-error>
+          }
+        </mat-form-field>
+
+        @if (errorMessageCode) {
+          <mat-error>{{ errorMessageCode | translate: errorMessageParams }}</mat-error>
+        }
+
+        <a class="forgot-password" (click)="navigateToForgotPass()">{{ I18N.LOGIN.FORGOT_PASSWORD | translate }}</a>
+
+        <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+          {{ I18N.LOGIN.SUBMIT | translate }}
+        </button>
+
+        <button mat-stroked-button color="primary" type="button" (click)="navigateToRegister()">
+          {{ I18N.LOGIN.REGISTER | translate }}
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

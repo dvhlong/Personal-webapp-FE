@@ -1,0 +1,14 @@
+<mat-toolbar color="primary">
+  <span>My App</span>
+  <span class="spacer"></span>
+
+  <mat-select class="mx-3" [value]="lang.current()" (selectionChange)="lang.setLanguage($event.value)">
+    @for (l of lang.languages; track l.value) {
+      <mat-option [value]="l.value">{{ l.label }}</mat-option>
+    }
+  </mat-select>
+
+  <button mat-icon-button (click)="theme.toggle()">
+    <mat-icon>{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+  </button>
+</mat-toolbar>

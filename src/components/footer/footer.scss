@@ -1,0 +1,16 @@
+:host {
+  width: 100%;
+  mat-toolbar {
+    background-color: var(--header-footer-background-color);
+  }
+}
+
+span {
+  font-size: clamp(12px, 4vw, 22px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}

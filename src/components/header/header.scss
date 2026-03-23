@@ -1,0 +1,21 @@
+:host {
+  mat-toolbar {
+    background-color: var(--header-footer-background-color);
+  }
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+mat-select {
+  width: 150px;
+  text-align: center;
+  border: 1px solid var(--header-select-border-color);
+  border-radius: 5px;
+}
+
+.lang-label {
+  font-size: 13px;
+  font-weight: 600;
+}

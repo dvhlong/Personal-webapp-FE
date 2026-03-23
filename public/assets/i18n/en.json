@@ -1,0 +1,63 @@
+{
+  "MESSAGE": {
+    "QUESTION": {},
+    "INFO": {},
+    "ERROR": {
+      "EMAIL_INVALID": "Invalid email",
+      "EMAIL_EXISTS": "Email already in use",
+      "EMAIL_NOT_FOUND": "Email not found",
+      "LOGIN_FAILED": "Username or password is incorrect",
+      "REGISTER_FAILED": "Registration failed",
+      "PASSWORD_MISMATCH": "Passwords do not match",
+      "OTP_EXPIRED": "OTP code has expired",
+      "OTP_SESSION_EXPIRED": "Registration session expired, please register again",
+      "OTP_INVALID": "Invalid OTP code",
+      "OTP_INVALID_CUSTOM": "Invalid OTP for email {{email}}",
+      "OTP_RESEND_FAILED": "Failed to resend OTP code",
+      "REQUIRED": "{{field}} cannot be blank",
+      "EQUAL_LENGTH": "{{field}} must be exactly {{min}} characters",
+      "MIN_LENGTH": "{{field}} must be at least {{min}} characters"
+    }
+  },
+  "LOGIN": {
+    "TITLE": "Login",
+    "EMAIL": "Email",
+    "PASSWORD": "Password",
+    "PASSWORD_PLACEHOLDER": "Type password",
+    "SUBMIT": "Login",
+    "REGISTER": "Register",
+    "FORGOT_PASSWORD": "Forgot password?"
+  },
+  "REGISTER": {
+    "TITLE": "Register",
+    "EMAIL": "Email",
+    "NAME": "Full name",
+    "NAME_PLACEHOLDER": "Enter full name",
+    "PASSWORD": "Password",
+    "PASSWORD_PLACEHOLDER": "Enter password",
+    "CONFIRM_PASSWORD": "Confirm password",
+    "CONFIRM_PASSWORD_PLACEHOLDER": "Re-enter password",
+    "SUBMIT": "Register",
+    "LOGIN": "Already have an account? Login",
+    "SUCCESS_TITLE": "Registration successful",
+    "SUCESSS_MESSAGE": "Registration successful, please login"
+  },
+  "OTP": {
+    "TITLE": "OTP Confirmation",
+    "SUBTITLE": "OTP code has been sent to {{email}}",
+    "CODE": "OTP Code",
+    "SUBMIT": "Confirm",
+    "CANCEL": "Cancel",
+    "RESEND": "Resend OTP",
+    "RESEND_COUNTDOWN": "Resend after {{seconds}}s"
+  },
+  "SYSTEM_ERROR": {
+    "TITLE": "System Error",
+    "MESSAGE": "The system is experiencing issues, please contact support.",
+    "CONTACT": "Contact information:",
+    "NAME": "Full name",
+    "EMAIL": "Email",
+    "PHONE": "Phone number",
+    "BACK_TO_LOGIN": "Back to login"
+  }
+}
