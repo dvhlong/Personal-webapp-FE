@@ -11,7 +11,9 @@ export interface ApiMessage {
 
 export interface ApiMessages {
   generalMessage: string;
+  generalParams: Record<string, unknown>;
   fieldMessages: Record<string, string>;
+  fieldParams: Record<string, Record<string, unknown>>;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -21,23 +23,26 @@ export class MessageTranslateService {
   handleErrors(messages: ApiMessage[], form?: FormGroup, fallbackKey?: string): ApiMessages {
     const result: ApiMessages = {
       generalMessage: Common.EMPTY_SRING,
-      fieldMessages: {}
+      generalParams: {},
+      fieldMessages: {},
+      fieldParams: {}
     };
 
     messages.forEach(message => {
-      const translated = this.translate.instant(message.code, message.params ?? {});
       if (message.field) {
-        result.fieldMessages[message.field] = translated;
-        if (form?.get(message.field)) {
-          form?.get(message.field)?.setErrors({ serverMessage: translated });
-        }
+        result.fieldMessages[message.field] = message.code;
+        result.fieldParams[message.field] = message.params ?? {};
+        form?.get(message.field)?.setErrors({
+          serverMessage: { code: message.code, params: message.params ?? {} }
+        });
       } else {
-        result.generalMessage = translated;
+        result.generalMessage = message.code;
+        result.generalParams = message.params ?? {};
       }
     });
 
     if (!result.generalMessage && fallbackKey) {
-      result.generalMessage = this.translate.instant(fallbackKey);
+      result.generalMessage = fallbackKey;
     }
 
     return result;

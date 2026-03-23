@@ -1,0 +1,33 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  overflow-y: auto;
+  align-items: center;
+}
+
+.system-error-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+
+  mat-card {
+    width: 500px;
+    padding: 24px;
+
+    mat-card-header {
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      li {
+        margin-bottom: 8px;
+      }
+    }
+  }
+}

@@ -8,11 +8,11 @@
       <mat-label>{{ I18N.OTP.CODE | translate }}</mat-label>
       <input matInput formControlName="otp" maxlength="6" placeholder="______">
       @if (form.get('otp')?.invalid && form.get('otp')?.touched) {
-        <mat-error>{{ getFieldError('otp') }}</mat-error>
+        <mat-error>{{ getFieldError('otp', I18N.OTP.CODE) }}</mat-error>
       }
     </mat-form-field>
-    @if (errorMessage) {
-      <mat-error>{{ errorMessage }}</mat-error>
+    @if (errorMessageCode) {
+      <mat-error>{{ errorMessageCode | translate: errorMessageParams }}</mat-error>
     }
   </form>
 </mat-dialog-content>

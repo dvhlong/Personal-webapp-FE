@@ -4,7 +4,7 @@
     "INFO": {},
     "ERROR": {
       "EMAIL_INVALID": "Email không hợp lệ",
-      "EMAIL_EXISTS:": "Email đã được sử dụng",
+      "EMAIL_EXISTS": "Email đã được sử dụng",
       "EMAIL_NOT_FOUND": "Email không tìm thấy",
       "LOGIN_FAILED": "Tên đăng nhập hoặc mật khẩu không đúng",
       "REGISTER_FAILED": "Đăng ký thất bại",
@@ -38,7 +38,9 @@
     "CONFIRM_PASSWORD": "Xác nhận mật khẩu",
     "CONFIRM_PASSWORD_PLACEHOLDER": "Nhập lại mật khẩu",
     "SUBMIT": "Đăng ký",
-    "LOGIN": "Đã có tài khoản? Đăng nhập"
+    "LOGIN": "Đã có tài khoản? Đăng nhập",
+    "SUCCESS_TITLE": "Đăng ký thành công",
+    "SUCESSS_MESSAGE": "Đăng ký thành công, vui lòng đăng nhập"
   },
   "OTP": {
     "TITLE": "Xác nhận OTP",
@@ -48,5 +50,14 @@
     "CANCEL": "Hủy",
     "RESEND": "Gửi lại mã",
     "RESEND_COUNTDOWN": "Gửi lại sau {{seconds}}s"
+  },
+  "SYSTEM_ERROR": {
+    "TITLE": "Lỗi hệ thống",
+    "MESSAGE": "Hệ thống đang gặp sự cố, vui lòng liên hệ để được hỗ trợ.",
+    "CONTACT": "Thông tin liên hệ:",
+    "NAME": "Họ tên",
+    "EMAIL": "Email",
+    "PHONE": "Số điện thoại",
+    "BACK_TO_LOGIN": "Quay về trang đăng nhập"
   }
 }

@@ -50,7 +50,7 @@ export class LoginComponent extends BaseComponent{
 
   onLogin() {
     if (this.form.valid) {
-      this.errorMessage = Common.EMPTY_SRING;
+      this.errorMessageCode = Common.EMPTY_SRING;
       this.auth.login(this.form.value.email, this.form.value.password).subscribe({
         next: () => void this.router.navigate([ROUTES.HOME]),
         error: (err) => {

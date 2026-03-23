@@ -7,6 +7,7 @@ import { routes } from './app.routes';
 import { loadingInterceptor } from '../services/loading.interceptor';
 import { authInterceptor } from '../services/auth.interceptor';
 import { firstValueFrom } from 'rxjs';
+import { provideToastr } from 'ngx-toastr';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -32,7 +33,8 @@ export const appConfig: ApplicationConfig = {
       const translate = inject(TranslateService);
       const lang = localStorage.getItem('language') ?? 'en';
       return firstValueFrom(translate.use(lang));
-    })
+    }),
+    provideToastr()
   ],
 };
 

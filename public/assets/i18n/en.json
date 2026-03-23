@@ -4,7 +4,7 @@
     "INFO": {},
     "ERROR": {
       "EMAIL_INVALID": "Invalid email",
-      "EMAIL_EXISTS:": "Email already in use",
+      "EMAIL_EXISTS": "Email already in use",
       "EMAIL_NOT_FOUND": "Email not found",
       "LOGIN_FAILED": "Username or password is incorrect",
       "REGISTER_FAILED": "Registration failed",
@@ -38,7 +38,9 @@
     "CONFIRM_PASSWORD": "Confirm password",
     "CONFIRM_PASSWORD_PLACEHOLDER": "Re-enter password",
     "SUBMIT": "Register",
-    "LOGIN": "Already have an account? Login"
+    "LOGIN": "Already have an account? Login",
+    "SUCCESS_TITLE": "Registration successful",
+    "SUCESSS_MESSAGE": "Registration successful, please login"
   },
   "OTP": {
     "TITLE": "OTP Confirmation",
@@ -48,5 +50,14 @@
     "CANCEL": "Cancel",
     "RESEND": "Resend OTP",
     "RESEND_COUNTDOWN": "Resend after {{seconds}}s"
+  },
+  "SYSTEM_ERROR": {
+    "TITLE": "System Error",
+    "MESSAGE": "The system is experiencing issues, please contact support.",
+    "CONTACT": "Contact information:",
+    "NAME": "Full name",
+    "EMAIL": "Email",
+    "PHONE": "Phone number",
+    "BACK_TO_LOGIN": "Back to login"
   }
 }

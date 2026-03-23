@@ -4,7 +4,7 @@
     "INFO": {},
     "ERROR": {
       "EMAIL_INVALID": "電子メールが無効です",
-      "EMAIL_EXISTS:": "このメールアドレスはすでに使用されています",
+      "EMAIL_EXISTS": "このメールアドレスはすでに使用されています",
       "EMAIL_NOT_FOUND": "メールアドレスが見つかりません",
       "LOGIN_FAILED": "ユーザー名またはパスワードが正しくありません",
       "REGISTER_FAILED": "登録に失敗しました",
@@ -38,7 +38,9 @@
     "CONFIRM_PASSWORD": "パスワードの確認",
     "CONFIRM_PASSWORD_PLACEHOLDER": "パスワードを再入力",
     "SUBMIT": "登録",
-    "LOGIN": "すでにアカウントをお持ちですか？ログイン"
+    "LOGIN": "すでにアカウントをお持ちですか？ログイン",
+    "SUCCESS_TITLE": "登録成功",
+    "SUCESSS_MESSAGE": "登録成功しました。ログインしてください"
   },
   "OTP": {
     "TITLE": "OTP確認",
@@ -48,5 +50,14 @@
     "CANCEL": "キャンセル",
     "RESEND": "OTPを再送信",
     "RESEND_COUNTDOWN": "{{seconds}}秒後に再送信"
+  },
+  "SYSTEM_ERROR": {
+    "TITLE": "システムエラー",
+    "MESSAGE": "システムに問題が発生しています。サポートにお問い合わせください。",
+    "CONTACT": "連絡先情報：",
+    "NAME": "フルネーム",
+    "EMAIL": "メールアドレス",
+    "PHONE": "電話番号",
+    "BACK_TO_LOGIN": "ログインに戻る"
   }
 }

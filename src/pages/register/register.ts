@@ -13,6 +13,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { OtpDialogComponent } from '../../components/otp-dialog/otp-dialog';
 import { MessageTranslateService } from '../../services/message';
 import { BaseComponent } from '../../components/base/base';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-register',
@@ -39,6 +40,7 @@ export class RegisterComponent extends BaseComponent {
     private readonly router: Router,
     private readonly auth: AuthService,
     private readonly dialog: MatDialog,
+    private readonly toastr: ToastrService,
     translate: TranslateService,
     messageService: MessageTranslateService
   ) {
@@ -56,7 +58,7 @@ export class RegisterComponent extends BaseComponent {
 
   onRegister() {
     if (this.form.valid) {
-      this.errorMessage = Common.EMPTY_SRING;
+      this.errorMessageCode = Common.EMPTY_SRING;
       this.auth.register(
         this.form.value.name,
         this.form.value.email,
@@ -69,7 +71,13 @@ export class RegisterComponent extends BaseComponent {
             data: { email: this.form.value.email }
           });
           dialogRef.afterClosed().subscribe(success => {
-            if (success) void this.router.navigate([ROUTES.LOGIN]);
+            if (success) {
+              this.toastr.success(
+                this.translate.instant(I18N.REGISTER.SUCESSS_MESSAGE),
+                this.translate.instant(I18N.REGISTER.SUCCESS_TITLE)
+              );
+              this.router.navigate([ROUTES.LOGIN]);
+            }
           });
         },
         error: (err) => {

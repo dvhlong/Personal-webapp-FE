@@ -76,7 +76,7 @@ export class OtpDialogComponent extends BaseComponent implements OnInit, OnDestr
 
   onVerify() {
     if (this.form.valid) {
-      this.errorMessage = Common.EMPTY_SRING;
+      this.errorMessageCode = Common.EMPTY_SRING;
       this.auth.verifyOtp(this.data.email, this.form.value.otp).subscribe({
         next: () => this.dialogRef.close(true),
         error: (err) => {
@@ -90,7 +90,10 @@ export class OtpDialogComponent extends BaseComponent implements OnInit, OnDestr
   onResend() {
     this.auth.resendOtp(this.data.email).subscribe({
       next: () => this.startCountdown(),
-      error: (err) => this.errorMessage = err.error?.message ?? this.translate.instant(I18N.MESSAGE.ERROR.OTP_RESEND_FAILED)
+      error: (err) => {
+        this.handleApiError(err, I18N.MESSAGE.ERROR.OTP_RESEND_FAILED);
+        this.cdr.detectChanges();
+      }
     });
   }
 }

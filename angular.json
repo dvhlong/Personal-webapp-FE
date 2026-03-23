@@ -72,6 +72,9 @@
               "buildTarget": "FE:build:development"
             }
           },
+          "options": {
+            "allowedHosts": ["injuries-claire-advocacy-contemporary.trycloudflare.com"]
+          },
           "defaultConfiguration": "development"
         },
         "test": {

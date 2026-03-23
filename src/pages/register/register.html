@@ -11,6 +11,9 @@
           <mat-label>{{ I18N.REGISTER.NAME | translate }}</mat-label>
           <input matInput formControlName="name" placeholder="{{ I18N.REGISTER.NAME_PLACEHOLDER | translate }}">
           <mat-icon matSuffix>person</mat-icon>
+          @if (form.get('name')?.invalid && form.get('name')?.touched) {
+            <mat-error>{{ getFieldError('name', I18N.REGISTER.NAME) }}</mat-error>
+          }
         </mat-form-field>
 
         <mat-form-field appearance="outline">
@@ -18,34 +21,34 @@
           <input matInput formControlName="email" type="email" placeholder="example@email.com">
           <mat-icon matSuffix>email</mat-icon>
           @if (form.get('email')?.invalid && form.get('email')?.touched) {
-            <mat-error>{{ getFieldError('email') }}</mat-error>
+            <mat-error>{{ getFieldError('email', I18N.REGISTER.EMAIL) }}</mat-error>
           }
         </mat-form-field>
 
         <mat-form-field appearance="outline">
           <mat-label>{{ I18N.REGISTER.PASSWORD | translate }}</mat-label>
           <input matInput formControlName="password" [type]="hidePassword ? 'password' : 'text'" placeholder="{{ I18N.REGISTER.PASSWORD_PLACEHOLDER | translate }}">
-          <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+          <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword" tabIndex="-1">
             <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
           </button>
           @if (form.get('password')?.invalid && form.get('password')?.touched) {
-            <mat-error>{{ getFieldError('password') }}</mat-error>
+            <mat-error>{{ getFieldError('password', I18N.REGISTER.PASSWORD) }}</mat-error>
           }
         </mat-form-field>
 
         <mat-form-field appearance="outline">
           <mat-label>{{ I18N.REGISTER.CONFIRM_PASSWORD | translate }}</mat-label>
           <input matInput formControlName="confirmPassword" [type]="hideConfirmPassword ? 'password' : 'text'" placeholder="{{ I18N.REGISTER.CONFIRM_PASSWORD_PLACEHOLDER | translate }}">
-          <button mat-icon-button matSuffix type="button" (click)="hideConfirmPassword = !hideConfirmPassword">
+          <button mat-icon-button matSuffix type="button" (click)="hideConfirmPassword = !hideConfirmPassword" tabIndex="-1">
             <mat-icon>{{ hideConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
           </button>
           @if (form.get('confirmPassword')?.invalid && form.get('confirmPassword')?.touched) {
-            <mat-error>{{ getFieldError('confirmPassword') }}</mat-error>
+            <mat-error>{{ getFieldError('confirmPassword', I18N.REGISTER.CONFIRM_PASSWORD) }}</mat-error>
           }
         </mat-form-field>
 
-        @if (errorMessage) {
-          <mat-error>{{ errorMessage }}</mat-error>
+        @if (errorMessageCode) {
+          <mat-error>{{ errorMessageCode | translate: errorMessageParams }}</mat-error>
         }
 
         <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
