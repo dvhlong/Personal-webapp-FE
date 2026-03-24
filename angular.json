@@ -73,7 +73,7 @@
             }
           },
           "options": {
-            "allowedHosts": ["injuries-claire-advocacy-contemporary.trycloudflare.com"]
+            "allowedHosts": ["0.0.0.0"]
           },
           "defaultConfiguration": "development"
         },

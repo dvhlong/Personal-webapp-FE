@@ -1,4 +1,4 @@
 export const environment = {
     production: false,
-    apiUrl: 'https://responded-bible-initiated-antiques.trycloudflare.com/api'
+    apiUrl: 'http://localhost:8080/api'
 };
