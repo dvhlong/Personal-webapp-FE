@@ -1,6 +1,7 @@
 stages:
   - build
   - deploy
+  - notify
 
 variables:
   FE_IMAGE: fe-app:$CI_COMMIT_SHORT_SHA
@@ -9,7 +10,7 @@ variables:
 build:
   stage: build
   script:
-    - docker build -t $FE_IMAGE .
+    - docker build --build-arg API_URL=$API_URL -t $FE_IMAGE .
   only:
     - release
   tags:
@@ -22,7 +23,39 @@ deploy:
     - docker stop $CONTAINER_NAME || true
     - docker rm $CONTAINER_NAME || true
     - docker run -d --name $CONTAINER_NAME -p 4599:80 --restart unless-stopped $FE_IMAGE
+    - docker images fe-app --format "{{.Tag}}" | grep -v $CI_COMMIT_SHORT_SHA | xargs -I {} docker rmi fe-app:{} || true
   only:
     - release
   tags:
     - macbook
+
+notify-success:
+  stage: notify
+  needs: [deploy]
+  script:
+    - |
+      curl -X POST $SLACK_WEBHOOK_URL \
+      -H 'Content-type: application/json' \
+      --data "{
+        \"text\": \"✅ *FE Deploy Successful*\n- Branch: $CI_COMMIT_REF_NAME\n- Commit: $CI_COMMIT_SHORT_SHA\n- By: $CI_COMMIT_AUTHOR\n- URL: http://localhost:4599\"
+      }"
+  only:
+    - release
+  tags:
+    - macbook
+  when: on_success
+
+notify-failure:
+  stage: notify
+  script:
+    - |
+      curl -X POST $SLACK_WEBHOOK_URL \
+      -H 'Content-type: application/json' \
+      --data "{
+        \"text\": \"❌ *FE Deploy failed*\n- Branch: $CI_COMMIT_REF_NAME\n- Commit: $CI_COMMIT_SHORT_SHA\n- By: $CI_COMMIT_AUTHOR\n- Pipeline: $CI_PIPELINE_URL\"
+      }"
+  only:
+    - release
+  tags:
+    - macbook
+  when: on_failure
