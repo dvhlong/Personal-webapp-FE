@@ -4,7 +4,7 @@ COPY package*.json ./
 RUN npm ci
 COPY . .
 ARG API_URL
-RUN sed -i "s|http://localhost:8080/api|$API_URL|g" src/environments/environment.prod.ts
+RUN sed -i "s|http://localhost:8599/api|$API_URL|g" src/environments/environment.prod.ts
 RUN npm run build
 
 FROM nginx:alpine
