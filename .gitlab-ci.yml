@@ -22,7 +22,7 @@ deploy:
   script:
     - docker stop $CONTAINER_NAME || true
     - docker rm $CONTAINER_NAME || true
-    - docker run -d --name $CONTAINER_NAME -p 4599:80 --restart unless-stopped $FE_IMAGE
+    - docker run -d --name $CONTAINER_NAME -p 0.0.0.0:$SERVER_PORT:80 --restart unless-stopped $FE_IMAGE
     - docker images fe-app --format "{{.Tag}}" | grep -v $CI_COMMIT_SHORT_SHA | xargs -I {} docker rmi fe-app:{} || true
   only:
     - release
@@ -37,7 +37,7 @@ notify-success:
       curl -X POST $SLACK_WEBHOOK_URL \
       -H 'Content-type: application/json' \
       --data "{
-        \"text\": \"✅ *FE Deploy Successful*\n- Branch: $CI_COMMIT_REF_NAME\n- Commit: $CI_COMMIT_SHORT_SHA\n- By: $CI_COMMIT_AUTHOR\n- URL: http://localhost:4599\"
+        \"text\": \"✅ *FE Deploy Successful*\n- Branch: $CI_COMMIT_REF_NAME\n- Commit: $CI_COMMIT_SHORT_SHA\n- By: $CI_COMMIT_AUTHOR\n- URL: http://localhost:$SERVER_PORT\"
       }"
   only:
     - release
