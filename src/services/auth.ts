@@ -1,16 +1,29 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { ApiService } from './api';
 import { tap } from 'rxjs';
-import { API } from '../constants/app.const';
+import { API, ROUTES } from '../constants/app.const';
+import { Router } from '@angular/router';
 
 export interface LoginResponse {
   accessToken: string;
   refreshToken: string;
+  name: string;
+  email: string;
+}
+
+export interface LoginInfo {
+  name: string;
+  email: string;
 }
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  constructor(private readonly api: ApiService) {}
+  constructor(
+    private readonly api: ApiService,
+    private readonly router: Router
+  ) {}
+
+  readonly loginInfo = signal<LoginInfo | null>(null);
 
   login(email: string, password: string) {
     return this.api.post<LoginResponse>(API.END_POINT.LOGIN, { email, password }).pipe(
@@ -19,8 +32,8 @@ export class AuthService {
   }
 
   refreshToken() {
-    const token = this.getRefreshToken();
-    return this.api.post<LoginResponse>(API.END_POINT.REFRESH_TOKEN, { refreshToken: token }).pipe(
+    const refreshToken = this.getRefreshToken();
+    return this.api.post<LoginResponse>(API.END_POINT.REFRESH_TOKEN, refreshToken ).pipe(
       tap(res => this.saveTokens(res))
     );
   }
@@ -28,6 +41,8 @@ export class AuthService {
   logout() {
     document.cookie = 'accessToken=; Max-Age=0; path=/';
     document.cookie = 'refreshToken=; Max-Age=0; path=/';
+    this.loginInfo.set(null);
+    this.router.navigate([ROUTES.LOGIN]);
   }
 
   getAccessToken(): string {
@@ -41,6 +56,16 @@ export class AuthService {
   public saveTokens(res: LoginResponse) {
     document.cookie = `accessToken=${res.accessToken}; path=/; SameSite=Strict`;
     document.cookie = `refreshToken=${res.refreshToken}; path=/; SameSite=Strict`;
+    this.loginInfo.set({
+      name: res.name,
+      email: res.email
+    });
+  }
+
+  fetchMe() {
+    return this.api.get<LoginInfo>(API.END_POINT.ME).pipe(
+      tap(info => this.loginInfo.set(info))
+    );
   }
 
   private getCookie(name: string): string {

@@ -21,7 +21,8 @@ export const API = {
     REFRESH_TOKEN: 'auth/refresh',
     REGISTER: 'auth/register',
     VERIFY_OTP: 'auth/verify-otp',
-    RESEND_OTP: 'auth/resend-otp'
+    RESEND_OTP: 'auth/resend-otp',
+    ME: 'me'
   }
 }
 
@@ -38,6 +39,10 @@ export const I18N = {
       MIN_LENGTH: 'MESSAGE.ERROR.MIN_LENGTH',
       EQUAL_LENGTH: 'MESSAGE.ERROR.EQUAL_LENGTH'
     }
+  },
+  AUTH: {
+    SESSION_EXPIRED: 'AUTH.SESSION_EXPIRED',
+    SESSION_EXPIRED_TITLE: 'AUTH.SESSION_EXPIRED_TITLE'
   },
   LOGIN: {
     TITLE: 'LOGIN.TITLE',
@@ -79,5 +84,8 @@ export const I18N = {
     EMAIL: 'SYSTEM_ERROR.EMAIL',
     PHONE: 'SYSTEM_ERROR.PHONE',
     BACK_TO_LOGIN: 'SYSTEM_ERROR.BACK_TO_LOGIN'
+  },
+  HOME: {
+    WELCOME: 'HOME.WELCOME'
   }
 }

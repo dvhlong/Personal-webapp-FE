@@ -19,6 +19,10 @@
       "MIN_LENGTH": "{{field}} must be at least {{min}} characters"
     }
   },
+  "AUTH": {
+    "SESSION_EXPIRED": "Session expired, please login again",
+    "SESSION_EXPIRED_TITLE": "Session Expired"
+  },
   "LOGIN": {
     "TITLE": "Login",
     "EMAIL": "Email",
@@ -59,5 +63,8 @@
     "EMAIL": "Email",
     "PHONE": "Phone number",
     "BACK_TO_LOGIN": "Back to login"
+  },
+  "HOME": {
+    "WELCOME": "Welcome {{name}}! You are logged in."
   }
 }

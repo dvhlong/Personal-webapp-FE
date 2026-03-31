@@ -52,7 +52,7 @@ export class LoginComponent extends BaseComponent{
     if (this.form.valid) {
       this.errorMessageCode = Common.EMPTY_SRING;
       this.auth.login(this.form.value.email, this.form.value.password).subscribe({
-        next: () => void this.router.navigate([ROUTES.HOME]),
+        next: () => this.router.navigate([ROUTES.HOME]),
         error: (err) => {
           this.handleApiError(err, I18N.MESSAGE.ERROR.LOGIN_FAILED);
         }

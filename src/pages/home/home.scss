@@ -1,0 +1,24 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  overflow-y: auto;
+  align-items: center;
+}
+
+.home-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-grow: 1;
+
+  mat-card {
+    width: 400px;
+    padding: 16px;
+
+    mat-card-header {
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+  }
+}

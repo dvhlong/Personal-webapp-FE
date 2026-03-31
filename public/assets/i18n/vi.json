@@ -19,6 +19,10 @@
       "MIN_LENGTH": "{{field}} phải có ít nhất {{min}} ký tự"
     }
   },
+  "AUTH": {
+    "SESSION_EXPIRED": "Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại",
+    "SESSION_EXPIRED_TITLE": "Phiên đăng nhập hết hạn"
+  },
   "LOGIN": {
     "TITLE": "Đăng nhập",
     "EMAIL": "Email",
@@ -59,5 +63,8 @@
     "EMAIL": "Email",
     "PHONE": "Số điện thoại",
     "BACK_TO_LOGIN": "Quay về trang đăng nhập"
+  },
+  "HOME": {
+    "WELCOME": "Chào mừng {{name}}! Bạn đã đăng nhập thành công."
   }
 }

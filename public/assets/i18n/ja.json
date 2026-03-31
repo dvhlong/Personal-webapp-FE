@@ -19,6 +19,10 @@
       "MIN_LENGTH": "{{field}}は少なくとも{{min}}文字でなければなりません"
     }
   },
+  "AUTH": {
+    "SESSION_EXPIRED": "セッションの有効期限が切れました。再度ログインしてください",
+    "SESSION_EXPIRED_TITLE": "セッションの有効期限が切れました"
+  },
   "LOGIN": {
     "TITLE": "ログイン",
     "EMAIL": "電子メール",
@@ -59,5 +63,8 @@
     "EMAIL": "メールアドレス",
     "PHONE": "電話番号",
     "BACK_TO_LOGIN": "ログインに戻る"
+  },
+  "HOME": {
+    "WELCOME": "ようこそ{{name}}さん！ログインしています。"
   }
 }
