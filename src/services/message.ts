@@ -18,7 +18,16 @@ export interface ApiMessages {
 
 @Injectable({ providedIn: 'root' })
 export class MessageTranslateService {
-  constructor(private readonly translate: TranslateService) {}
+  constructor(private readonly translateService: TranslateService) {}
+
+  /**
+   * Helper function to translate a key with parameters.
+   * Returns the translated text or the key itself if no translation is found.
+   */
+  translate(key: string, params?: Record<string, unknown>): string {
+    if (!key) return Common.EMPTY_SRING;
+    return this.translateService.instant(key, params);
+  }
 
   handleErrors(messages: ApiMessage[], form?: FormGroup, fallbackKey?: string): ApiMessages {
     const result: ApiMessages = {

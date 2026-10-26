@@ -20,21 +20,21 @@ export abstract class BaseComponent {
     const control = this.form?.get(field);
     if (!control?.errors) return Common.EMPTY_SRING;
 
-    const fieldLabel = fieldLabelKey ? this.translate.instant(fieldLabelKey) : field;
+    const fieldLabel = fieldLabelKey ? this.messageService.translate(fieldLabelKey) : field;
 
-    if (control.hasError('required')) return this.translate.instant(I18N.MESSAGE.ERROR.REQUIRED, { field: this.translate.instant(fieldLabel) });
-    if (control.hasError('email')) return this.translate.instant(I18N.MESSAGE.ERROR.EMAIL_INVALID);
-    if (control.hasError('passwordMismatch')) return this.translate.instant(I18N.MESSAGE.ERROR.PASSWORD_MISMATCH);
-    if (control.hasError('minlength')) return this.translate.instant(
+    if (control.hasError('required')) return this.messageService.translate(I18N.MESSAGE.ERROR.REQUIRED, { field: this.messageService.translate(fieldLabel) });
+    if (control.hasError('email')) return this.messageService.translate(I18N.MESSAGE.ERROR.EMAIL_INVALID);
+    if (control.hasError('passwordMismatch')) return this.messageService.translate(I18N.MESSAGE.ERROR.PASSWORD_MISMATCH);
+    if (control.hasError('minlength')) return this.messageService.translate(
       I18N.MESSAGE.ERROR.MIN_LENGTH,
       {
-        field: this.translate.instant(fieldLabel),
+        field: this.messageService.translate(fieldLabel),
         min: control.getError('minlength').requiredLength
       }
     );
     if (control.hasError('serverMessage')) {
       const err = control.getError('serverMessage');
-      return this.translate.instant(err.code, err.params);
+      return this.messageService.translate(err.code, err.params);
     }
 
     return Common.EMPTY_SRING;

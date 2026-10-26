@@ -14,6 +14,7 @@
       "OTP_INVALID": "Invalid OTP code",
       "OTP_INVALID_CUSTOM": "Invalid OTP for email {{email}}",
       "OTP_RESEND_FAILED": "Failed to resend OTP code",
+      "RATELIMIT_EXCEEDED": "Too many requests, Try again in {{remainingTime}} seconds",
       "REQUIRED": "{{field}} cannot be blank",
       "EQUAL_LENGTH": "{{field}} must be exactly {{min}} characters",
       "MIN_LENGTH": "{{field}} must be at least {{min}} characters"

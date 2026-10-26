@@ -5,8 +5,7 @@ import { TranslateService } from '@ngx-translate/core';
 export class LanguageService {
   readonly languages = [
     { value: 'en', label: 'English' },
-    { value: 'vi', label: 'Tiếng Việt' },
-    { value: 'ja', label: '日本語' },
+    { value: 'vi', label: 'Tiếng Việt' }
   ];
   current = signal(localStorage.getItem('language') ?? this.languages[0].value);
   constructor(private readonly translate: TranslateService) {}
