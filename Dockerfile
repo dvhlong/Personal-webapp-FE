@@ -8,6 +8,13 @@ RUN sed -i "s|http://localhost:8599/api|$API_URL|g" src/environments/environment
 RUN npm run build
 
 FROM nginx:alpine
+RUN chown -R nginx:nginx /usr/share/nginx/html && \
+    chown -R nginx:nginx /var/cache/nginx && \
+    chown -R nginx:nginx /var/log/nginx && \
+    chown -R nginx:nginx /etc/nginx/conf.d \
+    touch /var/run/nginx.pid && \
+    chown -R nginx:nginx /var/run/nginx.pid
+USER nginx
 COPY --from=build /app/dist/FE/browser /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 80
