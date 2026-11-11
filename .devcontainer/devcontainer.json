@@ -1,0 +1,42 @@
+{
+    "name": "Angular Dev Container",
+    "dockerComposeFile": "../docker-compose.yml",
+    "service": "frontend",
+    "workspaceFolder": "/app",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "Angular.ng-template",
+                "johnpapa.Angular2",
+                "formulahendry.auto-rename-tag",
+                "aaron-bond.better-comments",
+                "EditorConfig.EditorConfig",
+                "dbaeumer.vscode-eslint",
+                "esbenp.prettier-vscode",
+                "SonarSource.sonarlint-vscode",
+                "redhat.vscode-yaml"
+            ],
+            "settings": {
+                "sonarlint.automaticAnalysis": false,
+                "sonarlint.disableTelemetry": true,
+                "redhat.telemetry.enabled": false,
+                "files.exclude": {
+                    "**/.git": true,
+                    "**/.svn": true,
+                    "**/.hg": true,
+                    "**/.DS_Store": true,
+                    "**/Thumbs.db": true,
+                    "**/.classpath": true,
+                    "**/.project": true,
+                    "**/.settings": true,
+                    "**/.factorypath": true,
+                    "**/.mvn": true,
+                    "**/target": true
+                },
+                "editor.renderWhitespace": "all",
+                "editor.detectIndentation": false,
+                "editor.autoIndent": "advanced"
+            }
+        }
+    }
+}

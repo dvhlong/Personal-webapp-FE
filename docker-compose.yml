@@ -1,0 +1,16 @@
+services:
+  frontend:
+    image: mcr.microsoft.com/devcontainers/javascript-node:24-bookworm
+    container_name: myapp_FE
+    working_dir: /app
+    tty: true
+    volumes:
+      - ${FE_PATH}:/app
+    ports:
+      - "${FE_PORT}:4200"
+    networks:
+      - myapp-shared
+
+networks:
+  myapp-shared:
+    name: myapp-shared
