@@ -8,26 +8,22 @@
       <form [formGroup]="form" (ngSubmit)="onLogin()">
         <mat-form-field appearance="outline">
           <mat-label>{{ I18N.LOGIN.EMAIL | translate }}</mat-label>
-          <input matInput formControlName="email" type="email" placeholder="example@email.com">
+          <input matInput formControlName="email" aria-label="email" type="email" placeholder="example@email.com">
           <mat-icon matSuffix>email</mat-icon>
-          @if (form.get('email')?.invalid && form.get('email')?.touched) {
-            <mat-error>{{ getFieldError('email', I18N.LOGIN.EMAIL) }}</mat-error>
-          }
         </mat-form-field>
+        @if (form.get('email')?.invalid && form.get('email')?.touched) {
+          <div class="field-error">{{ validateField('email', validateOrder.email, I18N.LOGIN.EMAIL) }}</div>
+        }
 
         <mat-form-field appearance="outline">
           <mat-label>{{ I18N.LOGIN.PASSWORD | translate }}</mat-label>
-          <input matInput formControlName="password" [type]="hidePassword ? 'password' : 'text'" placeholder="{{ I18N.LOGIN.PASSWORD_PLACEHOLDER | translate }}">
+          <input matInput formControlName="password" aria-label="password" [type]="hidePassword ? 'password' : 'text'" placeholder="{{ I18N.LOGIN.PASSWORD_PLACEHOLDER | translate }}">
           <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
             <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
           </button>
-          @if (form.get('password')?.invalid && form.get('password')?.touched) {
-            <mat-error>{{ getFieldError('password', I18N.LOGIN.PASSWORD) }}</mat-error>
-          }
         </mat-form-field>
-
-        @if (errorMessageCode) {
-          <mat-error>{{ errorMessageCode | translate: errorMessageParams }}</mat-error>
+        @if (form.get('password')?.invalid && form.get('password')?.touched) {
+          <div class="field-error">{{ validateField('password', validateOrder.password, I18N.LOGIN.PASSWORD) }}</div>
         }
 
         <a class="forgot-password" (click)="navigateToForgotPass()">{{ I18N.LOGIN.FORGOT_PASSWORD | translate }}</a>

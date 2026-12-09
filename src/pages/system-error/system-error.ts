@@ -19,6 +19,6 @@ export class SystemErrorComponent {
   constructor(private readonly router: Router) {}
 
   navigateToLogin() {
-    this.router.navigate([ROUTES.LOGIN]);
+    void this.router.navigate([ROUTES.LOGIN]);
   }
 }

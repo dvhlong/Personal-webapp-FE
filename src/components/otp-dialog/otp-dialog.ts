@@ -6,9 +6,9 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { AuthService } from '../../services/auth';
-import { Common, I18N } from '../../constants/app.const';
 import { MessageTranslateService } from '../../services/message';
 import { BaseComponent } from '../base/base';
+import { VALIDATORS } from '../../constants/app.const';
 
 export interface OtpDialogData {
   email: string;
@@ -32,6 +32,9 @@ export class OtpDialogComponent extends BaseComponent implements OnInit, OnDestr
   form: FormGroup;
   countdown = 60;
   canResend = false;
+  validateOrder = {
+    otp: [VALIDATORS.REQUIRED, VALIDATORS.MIN_LENGTH, VALIDATORS.MAX_LENGTH]
+  }
   private timer: ReturnType<typeof setInterval> | null = null;
 
   constructor(
@@ -43,12 +46,9 @@ export class OtpDialogComponent extends BaseComponent implements OnInit, OnDestr
     messageService: MessageTranslateService,
     @Inject(MAT_DIALOG_DATA) public data: OtpDialogData
   ) {
-    super(
-      translate,
-      messageService
-    );
+    super();
     this.form = this.fb.group({
-      otp: [Common.INPUT_DEFAULT_VALUE_EMPTY, [Validators.required, Validators.minLength(6), Validators.maxLength(6)]]
+      otp: [this.COMMON.INPUT_DEFAULT_VALUE_EMPTY, [Validators.required, Validators.minLength(6), Validators.maxLength(6)]]
     });
   }
 
@@ -76,11 +76,11 @@ export class OtpDialogComponent extends BaseComponent implements OnInit, OnDestr
 
   onVerify() {
     if (this.form.valid) {
-      this.errorMessageCode = Common.EMPTY_SRING;
+      this.errorMessageCode = this.COMMON.EMPTY_STRING;
       this.auth.verifyOtp(this.data.email, this.form.value.otp).subscribe({
         next: () => this.dialogRef.close(true),
         error: (err) => {
-          this.handleApiError(err, I18N.MESSAGE.ERROR.OTP_INVALID);
+          this.handleApiError(err, this.I18N.MESSAGE.ERROR.OTP_INVALID);
           this.cdr.detectChanges();
         }
       });
@@ -91,7 +91,7 @@ export class OtpDialogComponent extends BaseComponent implements OnInit, OnDestr
     this.auth.resendOtp(this.data.email).subscribe({
       next: () => this.startCountdown(),
       error: (err) => {
-        this.handleApiError(err, I18N.MESSAGE.ERROR.OTP_RESEND_FAILED);
+        this.handleApiError(err, this.I18N.MESSAGE.ERROR.OTP_RESEND_FAILED);
         this.cdr.detectChanges();
       }
     });

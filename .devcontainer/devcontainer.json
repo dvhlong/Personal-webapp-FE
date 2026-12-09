@@ -6,6 +6,7 @@
     "customizations": {
         "vscode": {
             "extensions": [
+                "ms-azuretools.vscode-containers",
                 "Angular.ng-template",
                 "johnpapa.Angular2",
                 "formulahendry.auto-rename-tag",
@@ -14,7 +15,8 @@
                 "dbaeumer.vscode-eslint",
                 "esbenp.prettier-vscode",
                 "SonarSource.sonarlint-vscode",
-                "redhat.vscode-yaml"
+                "redhat.vscode-yaml",
+                "streetsidesoftware.code-spell-checker"
             ],
             "settings": {
                 "sonarlint.automaticAnalysis": false,
@@ -38,5 +40,12 @@
                 "editor.autoIndent": "advanced"
             }
         }
+    },
+    "features": {
+      "ghcr.io/devcontainers/features/java:1": {
+        "version": "21",
+        "installGradle": false,
+        "installMaven": false
+      }
     }
 }

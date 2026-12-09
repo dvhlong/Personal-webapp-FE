@@ -1,10 +1,15 @@
 {
   "MESSAGE": {
     "QUESTION": {},
-    "INFO": {},
+    "INFO": {
+      "REGISTER_SUCCESSFUL": "Đăng ký thành công, vui lòng đăng nhập"
+    },
     "ERROR": {
-      "EMAIL_INVALID": "Email không hợp lệ",
-      "EMAIL_EXISTS": "Email đã được sử dụng",
+      "PASSWORD_INVALID": "Mật khẩu phải chứa ít nhất một chữ cái viết hoa, một chữ cái viết thường, một số và một ký tự đặc biệt",
+      "EXISTS": "{{field}} đã tồn tại",
+      "ALREADY_USED": "{{field}} đã được sử dụng",
+      "SESSION_EXPIRED": "Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại",
+      "INVALID": "{{field}} không hợp lệ",
       "EMAIL_NOT_FOUND": "Email không tìm thấy",
       "LOGIN_FAILED": "Tên đăng nhập hoặc mật khẩu không đúng",
       "REGISTER_FAILED": "Đăng ký thất bại",
@@ -17,16 +22,14 @@
       "RATELIMIT_EXCEEDED": "Quá nhiều yêu cầu, vui lòng thử lại sau {{remainingTime}} giây",
       "REQUIRED": "{{field}} không được để trống",
       "EQUAL_LENGTH": "{{field}} phải có đúng {{min}} ký tự",
-      "MIN_LENGTH": "{{field}} phải có ít nhất {{min}} ký tự"
+      "MIN_LENGTH": "{{field}} phải có ít nhất {{min}} ký tự",
+      "ALPHANUMERIC_INVALID": "Chỉ được chứa chữ cái và số",
+      "INTERNAL_SERVER": "Lỗi máy chủ nội bộ, vui lòng thử lại sau"
     }
-  },
-  "AUTH": {
-    "SESSION_EXPIRED": "Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại",
-    "SESSION_EXPIRED_TITLE": "Phiên đăng nhập hết hạn"
   },
   "LOGIN": {
     "TITLE": "Đăng nhập",
-    "EMAIL": "Email",
+    "EMAIL": "Địa chỉ email",
     "PASSWORD": "Mật khẩu",
     "PASSWORD_PLACEHOLDER": "Nhập mật khẩu",
     "SUBMIT": "Đăng nhập",
@@ -35,7 +38,8 @@
   },
   "REGISTER": {
     "TITLE": "Đăng ký",
-    "EMAIL": "Email",
+    "EMAIL": "Địa chỉ email",
+    "USERNAME": "Tên người dùng",
     "NAME": "Họ và tên",
     "NAME_PLACEHOLDER": "Nhập họ và tên",
     "PASSWORD": "Mật khẩu",
@@ -43,9 +47,7 @@
     "CONFIRM_PASSWORD": "Xác nhận mật khẩu",
     "CONFIRM_PASSWORD_PLACEHOLDER": "Nhập lại mật khẩu",
     "SUBMIT": "Đăng ký",
-    "LOGIN": "Đã có tài khoản? Đăng nhập",
-    "SUCCESS_TITLE": "Đăng ký thành công",
-    "SUCESSS_MESSAGE": "Đăng ký thành công, vui lòng đăng nhập"
+    "LOGIN": "Đã có tài khoản? Đăng nhập"
   },
   "OTP": {
     "TITLE": "Xác nhận OTP",

@@ -1,10 +1,15 @@
 {
   "MESSAGE": {
     "QUESTION": {},
-    "INFO": {},
+    "INFO": {
+      "REGISTER_SUCCESSFUL": "Registration successful, please login"
+    },
     "ERROR": {
-      "EMAIL_INVALID": "Invalid email",
-      "EMAIL_EXISTS": "Email already in use",
+      "PASSWORD_INVALID": "Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character",
+      "EXISTS": "{{field}} already exists",
+      "ALREADY_USED": "{{field}} already used",
+      "SESSION_EXPIRED": "Session expired, please login again",
+      "INVALID": "Invalid {{field}}",
       "EMAIL_NOT_FOUND": "Email not found",
       "LOGIN_FAILED": "Username or password is incorrect",
       "REGISTER_FAILED": "Registration failed",
@@ -17,16 +22,14 @@
       "RATELIMIT_EXCEEDED": "Too many requests, Try again in {{remainingTime}} seconds",
       "REQUIRED": "{{field}} cannot be blank",
       "EQUAL_LENGTH": "{{field}} must be exactly {{min}} characters",
-      "MIN_LENGTH": "{{field}} must be at least {{min}} characters"
+      "MIN_LENGTH": "{{field}} must be at least {{min}} characters",
+      "ALPHANUMERIC_INVALID": "Must contain only letters and numbers",
+      "INTERNAL_SERVER": "Internal server error, please try again later"
     }
-  },
-  "AUTH": {
-    "SESSION_EXPIRED": "Session expired, please login again",
-    "SESSION_EXPIRED_TITLE": "Session Expired"
   },
   "LOGIN": {
     "TITLE": "Login",
-    "EMAIL": "Email",
+    "EMAIL": "Email address",
     "PASSWORD": "Password",
     "PASSWORD_PLACEHOLDER": "Type password",
     "SUBMIT": "Login",
@@ -35,7 +38,8 @@
   },
   "REGISTER": {
     "TITLE": "Register",
-    "EMAIL": "Email",
+    "EMAIL": "Email address",
+    "USERNAME": "Username",
     "NAME": "Full name",
     "NAME_PLACEHOLDER": "Enter full name",
     "PASSWORD": "Password",
@@ -43,9 +47,7 @@
     "CONFIRM_PASSWORD": "Confirm password",
     "CONFIRM_PASSWORD_PLACEHOLDER": "Re-enter password",
     "SUBMIT": "Register",
-    "LOGIN": "Already have an account? Login",
-    "SUCCESS_TITLE": "Registration successful",
-    "SUCESSS_MESSAGE": "Registration successful, please login"
+    "LOGIN": "Already have an account? Login"
   },
   "OTP": {
     "TITLE": "OTP Confirmation",

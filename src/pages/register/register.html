@@ -9,46 +9,51 @@
 
         <mat-form-field appearance="outline">
           <mat-label>{{ I18N.REGISTER.NAME | translate }}</mat-label>
-          <input matInput formControlName="name" placeholder="{{ I18N.REGISTER.NAME_PLACEHOLDER | translate }}">
+          <input matInput formControlName="name" aria-label="name" placeholder="{{ I18N.REGISTER.NAME_PLACEHOLDER | translate }}">
           <mat-icon matSuffix>person</mat-icon>
-          @if (form.get('name')?.invalid && form.get('name')?.touched) {
-            <mat-error>{{ getFieldError('name', I18N.REGISTER.NAME) }}</mat-error>
-          }
         </mat-form-field>
+        @if (form.get('name')?.invalid && form.get('name')?.touched) {
+          <div class="field-error">{{ validateField('name', validateOrder.name, I18N.REGISTER.NAME) }}</div>
+        }
 
         <mat-form-field appearance="outline">
           <mat-label>{{ I18N.REGISTER.EMAIL | translate }}</mat-label>
-          <input matInput formControlName="email" type="email" placeholder="example@email.com">
+          <input matInput formControlName="email" aria-label="email" type="email" placeholder="example@email.com">
           <mat-icon matSuffix>email</mat-icon>
-          @if (form.get('email')?.invalid && form.get('email')?.touched) {
-            <mat-error>{{ getFieldError('email', I18N.REGISTER.EMAIL) }}</mat-error>
-          }
         </mat-form-field>
+        @if (form.get('email')?.invalid && form.get('email')?.touched) {
+          <div class="field-error">{{ validateField('email', validateOrder.email, I18N.REGISTER.EMAIL) }}</div>
+        }
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ I18N.REGISTER.USERNAME | translate }}</mat-label>
+          <input matInput formControlName="username" aria-label="username" type="text">
+          <mat-icon matSuffix>email</mat-icon>
+        </mat-form-field>
+        @if (form.get('username')?.invalid && form.get('username')?.touched) {
+          <div class="field-error">{{ validateField('username', validateOrder.username, I18N.REGISTER.USERNAME) }}</div>
+        }
 
         <mat-form-field appearance="outline">
           <mat-label>{{ I18N.REGISTER.PASSWORD | translate }}</mat-label>
-          <input matInput formControlName="password" [type]="hidePassword ? 'password' : 'text'" placeholder="{{ I18N.REGISTER.PASSWORD_PLACEHOLDER | translate }}">
+          <input matInput formControlName={{VALIDATORS.PASSWORD}} aria-label="password" [type]="hidePassword ? 'password' : 'text'" placeholder="{{ I18N.REGISTER.PASSWORD_PLACEHOLDER | translate }}">
           <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword" tabIndex="-1">
             <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
           </button>
-          @if (form.get('password')?.invalid && form.get('password')?.touched) {
-            <mat-error>{{ getFieldError('password', I18N.REGISTER.PASSWORD) }}</mat-error>
-          }
         </mat-form-field>
+        @if (form.get(VALIDATORS.PASSWORD)?.invalid && form.get(VALIDATORS.PASSWORD)?.touched) {
+          <div class="field-error">{{ validateField(VALIDATORS.PASSWORD, validateOrder.password, I18N.REGISTER.PASSWORD) }}</div>
+        }
 
         <mat-form-field appearance="outline">
           <mat-label>{{ I18N.REGISTER.CONFIRM_PASSWORD | translate }}</mat-label>
-          <input matInput formControlName="confirmPassword" [type]="hideConfirmPassword ? 'password' : 'text'" placeholder="{{ I18N.REGISTER.CONFIRM_PASSWORD_PLACEHOLDER | translate }}">
+          <input matInput formControlName={{VALIDATORS.CONFIRM_PASSWORD}} aria-label="confirmPassword" [type]="hideConfirmPassword ? 'password' : 'text'" placeholder="{{ I18N.REGISTER.CONFIRM_PASSWORD_PLACEHOLDER | translate }}">
           <button mat-icon-button matSuffix type="button" (click)="hideConfirmPassword = !hideConfirmPassword" tabIndex="-1">
             <mat-icon>{{ hideConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
           </button>
-          @if (form.get('confirmPassword')?.invalid && form.get('confirmPassword')?.touched) {
-            <mat-error>{{ getFieldError('confirmPassword', I18N.REGISTER.CONFIRM_PASSWORD) }}</mat-error>
-          }
         </mat-form-field>
-
-        @if (errorMessageCode) {
-          <mat-error>{{ errorMessageCode | translate: errorMessageParams }}</mat-error>
+        @if (form.get(VALIDATORS.CONFIRM_PASSWORD)?.invalid && form.get(VALIDATORS.CONFIRM_PASSWORD)?.touched) {
+          <div class="field-error">{{ validateField(VALIDATORS.CONFIRM_PASSWORD, validateOrder.confirmPassword, I18N.REGISTER.CONFIRM_PASSWORD) }}</div>
         }
 
         <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">

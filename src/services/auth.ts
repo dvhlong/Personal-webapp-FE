@@ -42,7 +42,7 @@ export class AuthService {
     document.cookie = 'accessToken=; Max-Age=0; path=/';
     document.cookie = 'refreshToken=; Max-Age=0; path=/';
     this.loginInfo.set(null);
-    this.router.navigate([ROUTES.LOGIN]);
+    void this.router.navigate([ROUTES.LOGIN]);
   }
 
   getAccessToken(): string {
@@ -72,8 +72,8 @@ export class AuthService {
     return document.cookie.split('; ').find(r => r.startsWith(`${name}=`))?.split('=')[1] ?? '';
   }
 
-  register(name: string, email: string, password: string) {
-    return this.api.post<LoginResponse>(API.END_POINT.REGISTER, { name, email, password });
+  register(name: string, email: string, username: string, password: string, confirmPassword: string) {
+    return this.api.post<LoginResponse>(API.END_POINT.REGISTER, { name, email, username, password, confirmPassword });
   }
 
   verifyOtp(email: string, otp: string) {

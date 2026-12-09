@@ -8,6 +8,7 @@ import { loadingInterceptor } from '../services/loading.interceptor';
 import { authInterceptor } from '../services/auth.interceptor';
 import { firstValueFrom } from 'rxjs';
 import { provideToastr } from 'ngx-toastr';
+import { OVERLAY_DEFAULT_CONFIG } from '@angular/cdk/overlay';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -16,6 +17,13 @@ export const appConfig: ApplicationConfig = {
     {
       provide: TRANSLATE_HTTP_LOADER_CONFIG,
       useValue: { prefix: './assets/i18n/', suffix: '.json' }
+    },
+    // Fix CDK OVERLAY overlapping SweetAlert 2 popup
+    {
+      provide: OVERLAY_DEFAULT_CONFIG,
+      useValue: {
+        usePopover: false
+      }
     },
     importProvidersFrom(
       TranslateModule.forRoot({

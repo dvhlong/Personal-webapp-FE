@@ -1,3 +1,12 @@
+FROM node:24 AS test-env
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+
+FROM test-env AS test
+CMD ["npm", "test", "--", "--watch=false"]
+
 FROM node:24-alpine AS build
 WORKDIR /app
 COPY package*.json ./

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { Common } from '../constants/app.const';
+import { COMMON, VALIDATORS } from '../constants/app.const';
 import { FormGroup } from '@angular/forms';
 
 export interface ApiMessage {
@@ -25,13 +25,13 @@ export class MessageTranslateService {
    * Returns the translated text or the key itself if no translation is found.
    */
   translate(key: string, params?: Record<string, unknown>): string {
-    if (!key) return Common.EMPTY_SRING;
+    if (!key) return COMMON.EMPTY_STRING;
     return this.translateService.instant(key, params);
   }
 
   handleErrors(messages: ApiMessage[], form?: FormGroup, fallbackKey?: string): ApiMessages {
     const result: ApiMessages = {
-      generalMessage: Common.EMPTY_SRING,
+      generalMessage: COMMON.EMPTY_STRING,
       generalParams: {},
       fieldMessages: {},
       fieldParams: {}
@@ -42,7 +42,7 @@ export class MessageTranslateService {
         result.fieldMessages[message.field] = message.code;
         result.fieldParams[message.field] = message.params ?? {};
         form?.get(message.field)?.setErrors({
-          serverMessage: { code: message.code, params: message.params ?? {} }
+          [VALIDATORS.FROM_SERVER]: { code: message.code, params: message.params ?? {} }
         });
       } else {
         result.generalMessage = message.code;

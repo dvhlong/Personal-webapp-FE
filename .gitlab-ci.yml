@@ -1,4 +1,5 @@
 stages:
+  - test
   - build
   - deploy
   - notify
@@ -7,23 +8,142 @@ variables:
   FE_IMAGE: fe-app:$CI_COMMIT_SHORT_SHA
   CONTAINER_NAME: fe-app
 
+test-develop:
+  stage: test
+  script:
+    - |
+      CONTAINER="fe-test-runner"
+      IMAGE="fe-test-env:node24"
+
+      docker image inspect "$IMAGE" >/dev/null 2>&1 || docker build --target test-env -t "$IMAGE" .
+
+      if ! docker ps -a --format '{{.Names}}' | grep -qx "$CONTAINER"; then
+        docker run -d --name "$CONTAINER" -w /app "$IMAGE" sleep infinity
+      elif [ "$(docker inspect -f '{{.State.Running}}' "$CONTAINER")" != "true" ]; then
+        docker start "$CONTAINER"
+      fi
+
+      tar --exclude='node_modules' --exclude='.git' -cf - . | docker exec -i "$CONTAINER" tar -xf - -C /app
+      docker exec "$CONTAINER" sh -c "npm ci --prefer-offline && npm test -- --watch=false"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+  tags:
+    - mac
+
+notify-test-success:
+  stage: test
+  needs:
+    - job: test-develop
+      optional: true
+  script:
+    - |
+      curl -sf -X POST "$DISCORD_WEBHOOK_URL" \
+        -H "Content-Type: application/json" \
+        -d "$(jq -n \
+          --arg branch "$CI_COMMIT_REF_NAME" \
+          --arg sha "$CI_COMMIT_SHORT_SHA" \
+          --arg author "$CI_COMMIT_AUTHOR" \
+          --arg url "$CI_PIPELINE_URL" \
+          '{content: ("✅ **FE Test Passed**\n- Branch: `" + $branch + "`\n- Commit: `" + $sha + "`\n- By: " + $author + "\n- Pipeline: " + $url)}')"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+      when: on_success
+  tags:
+    - mac
+
+notify-test-failure:
+  stage: test
+  needs:
+    - job: test-develop
+      optional: true
+  script:
+    - |
+      curl -sf -X POST "$DISCORD_WEBHOOK_URL" \
+        -H "Content-Type: application/json" \
+        -d "$(jq -n \
+          --arg branch "$CI_COMMIT_REF_NAME" \
+          --arg sha "$CI_COMMIT_SHORT_SHA" \
+          --arg author "$CI_COMMIT_AUTHOR" \
+          --arg url "$CI_PIPELINE_URL" \
+          '{content: ("❌ **FE Test Failed**\n- Branch: `" + $branch + "`\n- Commit: `" + $sha + "`\n- By: " + $author + "\n- Pipeline: " + $url)}')"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+      when: on_failure
+  tags:
+    - mac
+
+test-release:
+  stage: test
+  script:
+    - |
+      CLEAN_IMAGE="fe-test-clean:$CI_COMMIT_SHORT_SHA"
+      docker build --no-cache --target test -t "$CLEAN_IMAGE" .
+      docker run --rm "$CLEAN_IMAGE"
+      docker rmi "$CLEAN_IMAGE" || true
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "release"'
+  tags:
+    - mac
+
+notify-test-release-success:
+  stage: test
+  needs:
+    - job: test-release
+      optional: true
+  script:
+    - |
+      curl -sf -X POST "$SLACK_WEBHOOK_URL" \
+        -H "Content-Type: application/json" \
+        -d "$(jq -n \
+          --arg branch "$CI_COMMIT_REF_NAME" \
+          --arg sha "$CI_COMMIT_SHORT_SHA" \
+          --arg author "$CI_COMMIT_AUTHOR" \
+          --arg url "$CI_PIPELINE_URL" \
+          '{content: ("✅ **FE Release Test Passed**\n- Branch: `" + $branch + "`\n- Commit: `" + $sha + "`\n- By: " + $author + "\n- Pipeline: " + $url)}')"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "release"'
+      when: on_success
+  tags:
+    - mac
+
+notify-test-release-failure:
+  stage: test
+  needs:
+    - job: test-release
+      optional: true
+  script:
+    - |
+      curl -sf -X POST "$SLACK_WEBHOOK_URL" \
+        -H "Content-Type: application/json" \
+        -d "$(jq -n \
+          --arg branch "$CI_COMMIT_REF_NAME" \
+          --arg sha "$CI_COMMIT_SHORT_SHA" \
+          --arg author "$CI_COMMIT_AUTHOR" \
+          --arg url "$CI_PIPELINE_URL" \
+          '{content: ("❌ **FE Release Test Failed**\n- Branch: `" + $branch + "`\n- Commit: `" + $sha + "`\n- By: " + $author + "\n- Pipeline: " + $url)}')"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "release"'
+      when: on_failure
+  tags:
+    - mac
+
 build:
   stage: build
   script:
     - docker build --build-arg API_URL=$API_URL -t $FE_IMAGE .
-  only:
-    - release
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "release"'
   tags:
-    - macbook
+    - mac
 
-build-windows:
-  stage: build
-  script:
-    - docker build --build-arg API_URL=$env:API_URL -t $env:FE_IMAGE .
-  only:
-    - release
-  tags:
-    - windows
+# build-windows:
+#   stage: build
+#   script:
+#     - docker build --build-arg API_URL=$env:API_URL -t $env:FE_IMAGE .
+#   only:
+#     - release
+#   tags:
+#     - windows
 
 deploy:
   stage: deploy
@@ -33,29 +153,29 @@ deploy:
     - docker rm $CONTAINER_NAME || true
     - docker run -d --name $CONTAINER_NAME -p 0.0.0.0:$SERVER_PORT:80 --restart unless-stopped $FE_IMAGE
     - docker images fe-app --format "{{.Tag}}" | grep -v $CI_COMMIT_SHORT_SHA | xargs -I {} docker rmi fe-app:{} || true
-  only:
-    - release
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "release"'
   tags:
-    - macbook
+    - mac
 
-deploy-windows:
-  stage: deploy
-  needs: [build-windows]
-  script:
-    - docker stop $env:CONTAINER_NAME; if ($LASTEXITCODE -ne 0) { $true }
-    - docker rm $env:CONTAINER_NAME; if ($LASTEXITCODE -ne 0) { $true }
-    - docker run -d --name $env:CONTAINER_NAME -p 0.0.0.0:${env:SERVER_PORT}:80 --restart unless-stopped $env:FE_IMAGE
-    - |
-      $tags = docker images fe-app --format "{{.Tag}}"
-      foreach ($tag in $tags) {
-        if ($tag -ne $env:CI_COMMIT_SHORT_SHA) {
-          docker rmi "fe-app:$tag"
-        }
-      }
-  only:
-    - release
-  tags:
-    - windows
+# deploy-windows:
+#   stage: deploy
+#   needs: [build-windows]
+#   script:
+#     - docker stop $env:CONTAINER_NAME; if ($LASTEXITCODE -ne 0) { $true }
+#     - docker rm $env:CONTAINER_NAME; if ($LASTEXITCODE -ne 0) { $true }
+#     - docker run -d --name $env:CONTAINER_NAME -p 0.0.0.0:${env:SERVER_PORT}:80 --restart unless-stopped $env:FE_IMAGE
+#     - |
+#       $tags = docker images fe-app --format "{{.Tag}}"
+#       foreach ($tag in $tags) {
+#         if ($tag -ne $env:CI_COMMIT_SHORT_SHA) {
+#           docker rmi "fe-app:$tag"
+#         }
+#       }
+#   only:
+#     - release
+#   tags:
+#     - windows
 
 notify-success:
   stage: notify
@@ -67,24 +187,24 @@ notify-success:
       --data "{
         \"text\": \"✅ *FE Deploy Successful*\n- Branch: $CI_COMMIT_REF_NAME\n- Commit: $CI_COMMIT_SHORT_SHA\n- By: $CI_COMMIT_AUTHOR\n- URL: http://localhost:$SERVER_PORT\"
       }"
-  only:
-    - release
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "release"'
+    - when: on_success
   tags:
-    - macbook
-  when: on_success
+    - mac
 
-notify-success-windows:
-  stage: notify
-  needs: [deploy-windows]
-  script:
-    - |
-      $body = '{"text": "✅ *FE Deploy Successful*\n- Branch: ' + $env:CI_COMMIT_REF_NAME + '\n- Commit: ' + $env:CI_COMMIT_SHORT_SHA + '\n- By: ' + $env:CI_COMMIT_AUTHOR + '\n- URL: http://localhost:' + $env:SERVER_PORT + '"}'
-      Invoke-RestMethod -Uri $env:SLACK_WEBHOOK_URL -Method Post -ContentType 'application/json' -Body $body
-  only:
-    - release
-  tags:
-    - windows
-  when: on_success
+# notify-success-windows:
+#   stage: notify
+#   needs: [deploy-windows]
+#   script:
+#     - |
+#       $body = '{"text": "✅ *FE Deploy Successful*\n- Branch: ' + $env:CI_COMMIT_REF_NAME + '\n- Commit: ' + $env:CI_COMMIT_SHORT_SHA + '\n- By: ' + $env:CI_COMMIT_AUTHOR + '\n- URL: http://localhost:' + $env:SERVER_PORT + '"}'
+#       Invoke-RestMethod -Uri $env:SLACK_WEBHOOK_URL -Method Post -ContentType 'application/json' -Body $body
+#   only:
+#     - release
+#   tags:
+#     - windows
+#   when: on_success
 
 notify-failure:
   stage: notify
@@ -95,20 +215,20 @@ notify-failure:
       --data "{
         \"text\": \"❌ *FE Deploy failed*\n- Branch: $CI_COMMIT_REF_NAME\n- Commit: $CI_COMMIT_SHORT_SHA\n- By: $CI_COMMIT_AUTHOR\n- Pipeline: $CI_PIPELINE_URL\"
       }"
-  only:
-    - release
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "release"'
+    - when: on_failure
   tags:
-    - macbook
-  when: on_failure
+    - mac
 
-notify-failure-windows:
-  stage: notify
-  script:
-    - |
-      $body = '{"text": "❌ *FE Deploy failed*\n- Branch: ' + $env:CI_COMMIT_REF_NAME + '\n- Commit: ' + $env:CI_COMMIT_SHORT_SHA + '\n- By: ' + $env:CI_COMMIT_AUTHOR + '\n- Pipeline: ' + $env:CI_PIPELINE_URL + '"}'
-      Invoke-RestMethod -Uri $env:SLACK_WEBHOOK_URL -Method Post -ContentType 'application/json' -Body $body
-  only:
-    - release
-  tags:
-    - windows
-  when: on_failure
+# notify-failure-windows:
+#   stage: notify
+#   script:
+#     - |
+#       $body = '{"text": "❌ *FE Deploy failed*\n- Branch: ' + $env:CI_COMMIT_REF_NAME + '\n- Commit: ' + $env:CI_COMMIT_SHORT_SHA + '\n- By: ' + $env:CI_COMMIT_AUTHOR + '\n- Pipeline: ' + $env:CI_PIPELINE_URL + '"}'
+#       Invoke-RestMethod -Uri $env:SLACK_WEBHOOK_URL -Method Post -ContentType 'application/json' -Body $body
+#   only:
+#     - release
+#   tags:
+#     - windows
+#   when: on_failure

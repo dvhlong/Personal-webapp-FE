@@ -24,7 +24,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
       if (err.status === API.STATUS_CODE.INTERNAL_SERVER_ERROR) {
         if (auth.getAccessToken()) auth.logout();
         dialog.closeAll();
-        router.navigate([ROUTES.SYSTEM_ERROR]);
+        void router.navigate([ROUTES.SYSTEM_ERROR]);
         return throwError(() => err);
       }
       if (err.status === API.STATUS_CODE.UNAUTHORIZED) {
@@ -67,10 +67,9 @@ function isAuthEndpoint(url: string): boolean {
 function fnNoToken(auth: AuthService, toastr: ToastrService, translate: TranslateService, router: Router) {
   auth.logout();
   toastr.error(
-    translate.instant(I18N.AUTH.SESSION_EXPIRED),
-    translate.instant(I18N.AUTH.SESSION_EXPIRED_TITLE)
+    translate.instant(I18N.MESSAGE.ERROR.SESSION_EXPIRED)
   );
-  router.navigate([ROUTES.LOGIN]);
+  void router.navigate([ROUTES.LOGIN]);
 }
 
 function getReqWithHeaders(req: HttpRequest<unknown>, lang: LanguageService, auth: AuthService) {

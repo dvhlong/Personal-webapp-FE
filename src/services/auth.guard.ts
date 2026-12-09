@@ -8,7 +8,7 @@ export const authGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
   const router = inject(Router);
   if (!auth.getAccessToken()) {
-    router.navigate([ROUTES.LOGIN]);
+    void router.navigate([ROUTES.LOGIN]);
     return false;
   }
 
@@ -18,7 +18,7 @@ export const authGuard: CanActivateFn = () => {
     map(() => true),
     catchError(() => {
       auth.logout();
-      router.navigate([ROUTES.LOGIN]);
+      void router.navigate([ROUTES.LOGIN]);
       return of(false);
     })
   );

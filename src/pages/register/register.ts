@@ -1,19 +1,17 @@
 import { Component } from '@angular/core';
-import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, AbstractControl, ValidationErrors } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule} from '@angular/forms';
 import { Router } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { Common, ROUTES, I18N } from '../../constants/app.const';
+import { TranslateModule } from '@ngx-translate/core';
 import { AuthService } from '../../services/auth';
 import { MatDialog } from '@angular/material/dialog';
 import { OtpDialogComponent } from '../../components/otp-dialog/otp-dialog';
-import { MessageTranslateService } from '../../services/message';
 import { BaseComponent } from '../../components/base/base';
-import { ToastrService } from 'ngx-toastr';
+import { alphaNumeric, passwordMatchValidator } from '../../services/validator';
 
 @Component({
   selector: 'app-register',
@@ -34,35 +32,39 @@ export class RegisterComponent extends BaseComponent {
   form: FormGroup;
   hidePassword = true;
   hideConfirmPassword = true;
+  validateOrder = {
+    name: [this.VALIDATORS.REQUIRED, this.VALIDATORS.FROM_SERVER],
+    email: [this.VALIDATORS.REQUIRED, this.VALIDATORS.EMAIL, this.VALIDATORS.FROM_SERVER],
+    username: [this.VALIDATORS.REQUIRED, this.VALIDATORS.ALPHANUMERIC, this.VALIDATORS.FROM_SERVER],
+    password: [this.VALIDATORS.REQUIRED, this.VALIDATORS.MIN_LENGTH, this.VALIDATORS.FROM_SERVER],
+    confirmPassword: [this.VALIDATORS.REQUIRED, this.VALIDATORS.MIN_LENGTH, this.VALIDATORS.PASSWORD_MISMATCH, this.VALIDATORS.FROM_SERVER]
+  }
 
   constructor(
     private readonly fb: FormBuilder,
     private readonly router: Router,
     private readonly auth: AuthService,
-    private readonly dialog: MatDialog,
-    private readonly toastr: ToastrService,
-    translate: TranslateService,
-    messageService: MessageTranslateService
+    private readonly dialog: MatDialog
   ) {
-    super(
-      translate,
-      messageService
-    );
+    super();
     this.form = this.fb.group({
-      name: [Common.INPUT_DEFAULT_VALUE_EMPTY, Validators.required],
-      email: [Common.INPUT_DEFAULT_VALUE_EMPTY, [Validators.required, Validators.email]],
-      password: [Common.INPUT_DEFAULT_VALUE_EMPTY, [Validators.required, Validators.minLength(8)]],
-      confirmPassword: [Common.INPUT_DEFAULT_VALUE_EMPTY, Validators.required]
+      name: [this.COMMON.INPUT_DEFAULT_VALUE_EMPTY, [Validators.required]],
+      email: [this.COMMON.INPUT_DEFAULT_VALUE_EMPTY, [Validators.required, Validators.email]],
+      username: [this.COMMON.INPUT_DEFAULT_VALUE_EMPTY, [Validators.required, alphaNumeric]],
+      password: [this.COMMON.INPUT_DEFAULT_VALUE_EMPTY, [Validators.required, Validators.minLength(8)]],
+      confirmPassword: [this.COMMON.INPUT_DEFAULT_VALUE_EMPTY, [Validators.required, Validators.minLength(8)]]
     }, { validators: passwordMatchValidator });
   }
 
   onRegister() {
     if (this.form.valid) {
-      this.errorMessageCode = Common.EMPTY_SRING;
+      this.clearErrorMessageCode();
       this.auth.register(
         this.form.value.name,
         this.form.value.email,
-        this.form.value.password
+        this.form.value.username,
+        this.form.value[this.VALIDATORS.PASSWORD],
+        this.form.value[this.VALIDATORS.CONFIRM_PASSWORD]
       ).subscribe({
         next: () => {
           const dialogRef = this.dialog.open(OtpDialogComponent, {
@@ -70,36 +72,24 @@ export class RegisterComponent extends BaseComponent {
             disableClose: true,
             data: { email: this.form.value.email }
           });
-          dialogRef.afterClosed().subscribe(success => {
+          dialogRef.afterClosed().subscribe(async success => {
             if (success) {
-              this.toastr.success(
-                this.translate.instant(I18N.REGISTER.SUCESSS_MESSAGE),
-                this.translate.instant(I18N.REGISTER.SUCCESS_TITLE)
+              this.notifyPopup(
+                this.I18N.MESSAGE.INFO.REGISTER_SUCCESSFUL,
+                this.NOTIFY_STATUS.SUCCESS
               );
-              this.router.navigate([ROUTES.LOGIN]);
+              await this.router.navigate([this.ROUTES.LOGIN]);
             }
           });
         },
         error: (err) => {
-          this.handleApiError(err, I18N.MESSAGE.ERROR.REGISTER_FAILED);
+          this.handleApiError(err, this.I18N.MESSAGE.ERROR.REGISTER_FAILED);
         }
       });
     }
   }
 
   navigateToLogin() {
-    this.router.navigate([ROUTES.LOGIN]);
+    void this.router.navigate([this.ROUTES.LOGIN]);
   }
-}
-
-function passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
-  const password = control.get('password')?.value;
-  const confirmPassword = control.get('confirmPassword')?.value;
-  if (password !== confirmPassword) {
-    control.get('confirmPassword')?.setErrors({ passwordMismatch: true });
-    return { passwordMismatch: true };
-  }
-
-  control.get('confirmPassword')?.setErrors(null);
-  return null;
 }
