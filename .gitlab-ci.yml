@@ -179,7 +179,9 @@ deploy:
 
 notify-success:
   stage: notify
-  needs: [deploy]
+  needs:
+    - job: deploy
+      optional: true
   script:
     - |
       curl -X POST $SLACK_WEBHOOK_URL \
