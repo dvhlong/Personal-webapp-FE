@@ -25,16 +25,14 @@ test-develop:
 
       tar --exclude='node_modules' --exclude='.git' -cf - . | docker exec -i "$CONTAINER" tar -xf - -C /app
       docker exec "$CONTAINER" sh -c "npm ci --prefer-offline && npm test -- --watch=false"
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "develop"'
+  only:
+    - develop
   tags:
     - mac
 
 notify-test-success:
   stage: notify
-  needs:
-    - job: test-develop
-      optional: true
+  needs: [test-develop]
   script:
     - |
       curl -sf -X POST "$DISCORD_WEBHOOK_URL" \
@@ -44,17 +42,15 @@ notify-test-success:
         Commit: $CI_COMMIT_SHORT_SHA | \
         By: $CI_COMMIT_AUTHOR | \
         Pipeline: $CI_PIPELINE_URL\"}"
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "develop"'
-      when: on_success
+  only:
+    - develop
   tags:
     - mac
+  when: on_success
 
 notify-test-failure:
   stage: notify
-  needs:
-    - job: test-develop
-      optional: true
+  needs: [test-develop]
   script:
     - |
       curl -sf -X POST "$DISCORD_WEBHOOK_URL" \
@@ -64,11 +60,11 @@ notify-test-failure:
         Commit: $CI_COMMIT_SHORT_SHA | \
         By: $CI_COMMIT_AUTHOR | \
         Pipeline: $CI_PIPELINE_URL\"}"
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "develop"'
-      when: on_failure
+  only:
+    - develop
   tags:
     - mac
+  when: on_failure
 
 test-release:
   stage: test
@@ -78,16 +74,14 @@ test-release:
       docker build --no-cache --target test -t "$CLEAN_IMAGE" .
       docker run --rm "$CLEAN_IMAGE"
       docker rmi "$CLEAN_IMAGE" || true
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "release"'
+  only:
+    - release
   tags:
     - mac
 
 notify-test-release-success:
   stage: notify
-  needs:
-    - job: test-release
-      optional: true
+  needs: [test-release]
   script:
     - |
       curl -sf -X POST "$SLACK_WEBHOOK_URL" \
@@ -97,17 +91,15 @@ notify-test-release-success:
         Commit: $CI_COMMIT_SHORT_SHA | \
         By: $CI_COMMIT_AUTHOR | \
         Pipeline: $CI_PIPELINE_URL\"}"
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "release"'
-      when: on_success
+  only:
+    - release
   tags:
     - mac
+  when: on_success
 
 notify-test-release-failure:
   stage: notify
-  needs:
-    - job: test-release
-      optional: true
+  needs: [test-release]
   script:
     - |
       curl -sf -X POST "$SLACK_WEBHOOK_URL" \
@@ -117,18 +109,18 @@ notify-test-release-failure:
         Commit: $CI_COMMIT_SHORT_SHA | \
         By: $CI_COMMIT_AUTHOR | \
         Pipeline: $CI_PIPELINE_URL\"}"
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "release"'
-      when: on_failure
+  only:
+    - release
   tags:
     - mac
+  when: on_failure
 
 build:
   stage: build
   script:
     - docker build --build-arg API_URL=$API_URL -t $FE_IMAGE .
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "release"'
+  only:
+    - release
   tags:
     - mac
 
@@ -149,8 +141,8 @@ deploy:
     - docker rm $CONTAINER_NAME || true
     - docker run -d --name $CONTAINER_NAME -p 0.0.0.0:$SERVER_PORT:80 --restart unless-stopped $FE_IMAGE
     - docker images fe-app --format "{{.Tag}}" | grep -v $CI_COMMIT_SHORT_SHA | xargs -I {} docker rmi fe-app:{} || true
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "release"'
+  only:
+    - release
   tags:
     - mac
 
@@ -175,9 +167,7 @@ deploy:
 
 notify-success:
   stage: notify
-  needs:
-    - job: deploy
-      optional: true
+  needs: [deploy]
   script:
     - |
       curl -X POST $SLACK_WEBHOOK_URL \
@@ -185,11 +175,11 @@ notify-success:
       --data "{
         \"text\": \"✅ *FE Deploy Successful*\n- Branch: $CI_COMMIT_REF_NAME\n- Commit: $CI_COMMIT_SHORT_SHA\n- By: $CI_COMMIT_AUTHOR\n- URL: http://localhost:$SERVER_PORT\"
       }"
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "release"'
-    - when: on_success
+  only:
+    - release
   tags:
     - mac
+  when: on_success
 
 # notify-success-windows:
 #   stage: notify
@@ -206,6 +196,7 @@ notify-success:
 
 notify-failure:
   stage: notify
+  needs: [deploy]
   script:
     - |
       curl -X POST $SLACK_WEBHOOK_URL \
@@ -213,11 +204,11 @@ notify-failure:
       --data "{
         \"text\": \"❌ *FE Deploy failed*\n- Branch: $CI_COMMIT_REF_NAME\n- Commit: $CI_COMMIT_SHORT_SHA\n- By: $CI_COMMIT_AUTHOR\n- Pipeline: $CI_PIPELINE_URL\"
       }"
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "release"'
-    - when: on_failure
+  only:
+    - release
   tags:
     - mac
+  when: on_failure
 
 # notify-failure-windows:
 #   stage: notify
