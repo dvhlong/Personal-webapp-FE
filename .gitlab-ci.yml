@@ -40,7 +40,7 @@ notify-test-success:
         --data "{\"content\": \"✅ **FE Test Passed** | \
         Branch: $CI_COMMIT_REF_NAME | \
         Commit: $CI_COMMIT_SHORT_SHA | \
-        By: $CI_COMMIT_AUTHOR | \
+        By: $CI_COMMIT_AUTHOR \n\
         Pipeline: $CI_PIPELINE_URL\"}"
   only:
     - develop
@@ -58,7 +58,7 @@ notify-test-failure:
         --data "{\"content\": \"❌ **FE Test Failed** | \
         Branch: $CI_COMMIT_REF_NAME | \
         Commit: $CI_COMMIT_SHORT_SHA | \
-        By: $CI_COMMIT_AUTHOR | \
+        By: $CI_COMMIT_AUTHOR \n\
         Pipeline: $CI_PIPELINE_URL\"}"
   only:
     - develop
@@ -89,7 +89,7 @@ notify-test-release-success:
         --data "{\"content\": \"✅ **FE Release Test Passed** | \
         Branch: $CI_COMMIT_REF_NAME | \
         Commit: $CI_COMMIT_SHORT_SHA | \
-        By: $CI_COMMIT_AUTHOR | \
+        By: $CI_COMMIT_AUTHOR \n\
         Pipeline: $CI_PIPELINE_URL\"}"
   only:
     - release
@@ -107,7 +107,7 @@ notify-test-release-failure:
         --data "{\"content\": \"❌ **FE Release Test Failed** | \
         Branch: $CI_COMMIT_REF_NAME | \
         Commit: $CI_COMMIT_SHORT_SHA | \
-        By: $CI_COMMIT_AUTHOR | \
+        By: $CI_COMMIT_AUTHOR \n\
         Pipeline: $CI_PIPELINE_URL\"}"
   only:
     - release
