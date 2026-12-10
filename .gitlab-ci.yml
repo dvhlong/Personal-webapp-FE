@@ -38,13 +38,12 @@ notify-test-success:
   script:
     - |
       curl -sf -X POST "$DISCORD_WEBHOOK_URL" \
-        -H "Content-Type: application/json" \
-        -d "$(jq -n \
-          --arg branch "$CI_COMMIT_REF_NAME" \
-          --arg sha "$CI_COMMIT_SHORT_SHA" \
-          --arg author "$CI_COMMIT_AUTHOR" \
-          --arg url "$CI_PIPELINE_URL" \
-          '{content: ("✅ **FE Test Passed**\n- Branch: `" + $branch + "`\n- Commit: `" + $sha + "`\n- By: " + $author + "\n- Pipeline: " + $url)}')"
+        -H 'Content-Type: application/json' \
+        --data "{\"content\": \"✅ **FE Test Passed** | \
+        Branch: $CI_COMMIT_REF_NAME | \
+        Commit: $CI_COMMIT_SHORT_SHA | \
+        By: $CI_COMMIT_AUTHOR | \
+        Pipeline: $CI_PIPELINE_URL\"}"
   rules:
     - if: '$CI_COMMIT_BRANCH == "develop"'
       when: on_success
@@ -59,13 +58,12 @@ notify-test-failure:
   script:
     - |
       curl -sf -X POST "$DISCORD_WEBHOOK_URL" \
-        -H "Content-Type: application/json" \
-        -d "$(jq -n \
-          --arg branch "$CI_COMMIT_REF_NAME" \
-          --arg sha "$CI_COMMIT_SHORT_SHA" \
-          --arg author "$CI_COMMIT_AUTHOR" \
-          --arg url "$CI_PIPELINE_URL" \
-          '{content: ("❌ **FE Test Failed**\n- Branch: `" + $branch + "`\n- Commit: `" + $sha + "`\n- By: " + $author + "\n- Pipeline: " + $url)}')"
+        -H 'Content-Type: application/json' \
+        --data "{\"content\": \"❌ **FE Test Failed** | \
+        Branch: $CI_COMMIT_REF_NAME | \
+        Commit: $CI_COMMIT_SHORT_SHA | \
+        By: $CI_COMMIT_AUTHOR | \
+        Pipeline: $CI_PIPELINE_URL\"}"
   rules:
     - if: '$CI_COMMIT_BRANCH == "develop"'
       when: on_failure
@@ -93,13 +91,12 @@ notify-test-release-success:
   script:
     - |
       curl -sf -X POST "$SLACK_WEBHOOK_URL" \
-        -H "Content-Type: application/json" \
-        -d "$(jq -n \
-          --arg branch "$CI_COMMIT_REF_NAME" \
-          --arg sha "$CI_COMMIT_SHORT_SHA" \
-          --arg author "$CI_COMMIT_AUTHOR" \
-          --arg url "$CI_PIPELINE_URL" \
-          '{content: ("✅ **FE Release Test Passed**\n- Branch: `" + $branch + "`\n- Commit: `" + $sha + "`\n- By: " + $author + "\n- Pipeline: " + $url)}')"
+        -H 'Content-Type: application/json' \
+        --data "{\"content\": \"✅ **FE Release Test Passed** | \
+        Branch: $CI_COMMIT_REF_NAME | \
+        Commit: $CI_COMMIT_SHORT_SHA | \
+        By: $CI_COMMIT_AUTHOR | \
+        Pipeline: $CI_PIPELINE_URL\"}"
   rules:
     - if: '$CI_COMMIT_BRANCH == "release"'
       when: on_success
@@ -114,13 +111,12 @@ notify-test-release-failure:
   script:
     - |
       curl -sf -X POST "$SLACK_WEBHOOK_URL" \
-        -H "Content-Type: application/json" \
-        -d "$(jq -n \
-          --arg branch "$CI_COMMIT_REF_NAME" \
-          --arg sha "$CI_COMMIT_SHORT_SHA" \
-          --arg author "$CI_COMMIT_AUTHOR" \
-          --arg url "$CI_PIPELINE_URL" \
-          '{content: ("❌ **FE Release Test Failed**\n- Branch: `" + $branch + "`\n- Commit: `" + $sha + "`\n- By: " + $author + "\n- Pipeline: " + $url)}')"
+        -H 'Content-Type: application/json' \
+        --data "{\"content\": \"❌ **FE Release Test Failed** | \
+        Branch: $CI_COMMIT_REF_NAME | \
+        Commit: $CI_COMMIT_SHORT_SHA | \
+        By: $CI_COMMIT_AUTHOR | \
+        Pipeline: $CI_PIPELINE_URL\"}"
   rules:
     - if: '$CI_COMMIT_BRANCH == "release"'
       when: on_failure
