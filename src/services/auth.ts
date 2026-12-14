@@ -9,11 +9,13 @@ export interface LoginResponse {
   refreshToken: string;
   name: string;
   email: string;
+  roles: string[];
 }
 
 export interface LoginInfo {
   name: string;
   email: string;
+  roles: string[];
 }
 
 @Injectable({ providedIn: 'root' })
@@ -58,7 +60,8 @@ export class AuthService {
     document.cookie = `refreshToken=${res.refreshToken}; path=/; SameSite=Strict`;
     this.loginInfo.set({
       name: res.name,
-      email: res.email
+      email: res.email,
+      roles: res.roles
     });
   }
 

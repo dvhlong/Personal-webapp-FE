@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Inject } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -28,7 +28,7 @@ export interface OtpDialogData {
     TranslateModule
   ]
 })
-export class OtpDialogComponent extends BaseComponent implements OnInit, OnDestroy {
+export class OtpDialogComponent extends BaseComponent {
   form: FormGroup;
   countdown = 60;
   canResend = false;
@@ -52,11 +52,11 @@ export class OtpDialogComponent extends BaseComponent implements OnInit, OnDestr
     });
   }
 
-  ngOnInit() {
+  protected override fnInit() {
     this.startCountdown();
   }
 
-  ngOnDestroy() {
+  protected override fnDestroy() {
     if (this.timer) clearInterval(this.timer);
   }
 

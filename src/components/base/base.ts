@@ -1,4 +1,4 @@
-import { Directive, inject } from '@angular/core';
+import { Directive, inject, OnDestroy, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { COMMON, I18N, NOTIFY_STATUS, ROUTES, VALIDATORS } from '../../constants/app.const';
@@ -9,7 +9,7 @@ import Swal from 'sweetalert2';
 import { ThemeService } from '../../services/theme';
 
 @Directive()
-export abstract class BaseComponent {
+export abstract class BaseComponent implements OnInit, OnDestroy {
   protected readonly translate = inject(TranslateService);
   protected readonly messageService = inject(MessageTranslateService);
   protected readonly toastr = inject(ToastrService);
@@ -23,6 +23,21 @@ export abstract class BaseComponent {
   abstract form: FormGroup;
   errorMessageCode = COMMON.EMPTY_STRING;
   errorMessageParams: Record<string, unknown> = {};
+
+  protected fnInit(): void {
+    //child class overrides it
+  };
+  protected fnDestroy(): void {
+    //child class overrides it
+  };
+
+  ngOnInit(): void {
+    this.fnInit();
+  }
+
+  ngOnDestroy(): void {
+    this.fnDestroy();
+  }
 
   validateField(
     field: string,

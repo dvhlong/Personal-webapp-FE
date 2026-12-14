@@ -11,4 +11,10 @@
   <button mat-icon-button (click)="theme.toggle()">
     <mat-icon>{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
   </button>
+
+  @if (auth.loginInfo() !== null) {
+    <button class="ms-3" mat-icon-button (click)="logout()" []>
+      <mat-icon>{{'logout'}}</mat-icon>
+    </button>
+  }
 </mat-toolbar>

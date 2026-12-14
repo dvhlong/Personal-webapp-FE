@@ -6,6 +6,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { TranslateModule } from '@ngx-translate/core';
 import { ThemeService } from '../../services/theme';
 import { LanguageService } from '../../services/language';
+import { AuthService } from '../../services/auth';
 
 @Component({
   selector: 'app-header',
@@ -23,6 +24,11 @@ import { LanguageService } from '../../services/language';
 export class HeaderComponent {
   constructor(
     public theme: ThemeService,
-    public lang: LanguageService
+    public lang: LanguageService,
+    public auth: AuthService
   ) {}
+
+  logout() {
+    this.auth.logout();
+  }
 }
