@@ -1,8 +1,9 @@
 import { CanActivateFn, Router } from "@angular/router";
 import { AuthService } from "./auth";
 import { inject } from "@angular/core";
-import { ROUTES } from "../constants/app.const";
+import { API, ROUTES } from "../constants/app.const";
 import { catchError, map, of } from "rxjs";
+import { HttpErrorResponse } from "@angular/common/http";
 
 export const guestGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
@@ -19,7 +20,7 @@ export const guestGuard: CanActivateFn = () => {
       map(() => router.createUrlTree([ROUTES.HOME])),
       catchError(() => {
         auth.logout();
-        return of(true);
+        return of(false);
       })
     );
   }
@@ -42,7 +43,10 @@ export const authGuard: CanActivateFn = () => {
   // If loginInfo isn't exists but accessToken are exists -> call fetchMe() to check session was expired
   return auth.fetchMe().pipe(
     map(() => true),
-    catchError(() => {
+    catchError((err: HttpErrorResponse) => {
+      if (err.status === API.STATUS_CODE.CONNECTION_REFUSED && auth.loginInfo()) {
+        return of(true)
+      };
       auth.logout();
       void router.navigate([ROUTES.LOGIN]);
       return of(false);

@@ -24,7 +24,9 @@
       "EQUAL_LENGTH": "{{field}} phải có đúng {{min}} ký tự",
       "MIN_LENGTH": "{{field}} phải có ít nhất {{min}} ký tự",
       "ALPHANUMERIC_INVALID": "Chỉ được chứa chữ cái và số",
-      "INTERNAL_SERVER": "Lỗi máy chủ nội bộ, vui lòng thử lại sau"
+      "INTERNAL_SERVER": "Lỗi máy chủ nội bộ, vui lòng thử lại sau",
+      "AUTHORIZATION_ACCESS_DENIED": "Truy cập bị từ chối, bạn không có quyền truy cập hoặc thực hiện hành động này",
+      "CONNECTION_REFUSED": "Không thể kết nối đến máy chủ, vui lòng thử lại sau"
     }
   },
   "LOGIN": {

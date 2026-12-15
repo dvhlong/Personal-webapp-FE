@@ -24,7 +24,9 @@
       "EQUAL_LENGTH": "{{field}} must be exactly {{min}} characters",
       "MIN_LENGTH": "{{field}} must be at least {{min}} characters",
       "ALPHANUMERIC_INVALID": "Must contain only letters and numbers",
-      "INTERNAL_SERVER": "Internal server error, please try again later"
+      "INTERNAL_SERVER": "Internal server error, please try again later",
+      "AUTHORIZATION_ACCESS_DENIED": "Access denied, you do not have permission to access or perform this action",
+      "CONNECTION_REFUSED": "Cannot connect to the server, please try again later"
     }
   },
   "LOGIN": {
