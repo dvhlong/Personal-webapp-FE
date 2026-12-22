@@ -1,5 +1,12 @@
 <mat-toolbar color="primary">
   <span>My App</span>
+
+  @if (auth.loginInfo() !== null) {
+    <button class="ms-1" mat-icon-button (click)="sideBar.toggleMenu()" []>
+      <mat-icon>{{'menu'}}</mat-icon>
+    </button>
+  }
+
   <span class="spacer"></span>
 
   <mat-select class="mx-3" [value]="lang.current()" (selectionChange)="lang.setLanguage($event.value)">

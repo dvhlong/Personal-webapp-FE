@@ -351,9 +351,21 @@
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 
 <app-header />
+
 @if (loading.isLoading()) {
   <mat-progress-bar mode="indeterminate" />
   <div class="loading-overlay"></div>
 }
-<router-outlet />
+
+<mat-sidenav-container class="app-container">
+  @if (auth.loginInfo()) {
+    <mat-sidenav mode="over" [opened]="sideBar.enabled()" (closedStart)="sideBar.enabled.set(false)">
+      <app-sidebar />
+    </mat-sidenav>
+  }
+  <mat-sidenav-content>
+    <router-outlet />
+  </mat-sidenav-content>
+</mat-sidenav-container>
+
 <app-footer />

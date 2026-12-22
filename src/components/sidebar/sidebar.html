@@ -1,0 +1,20 @@
+<mat-nav-list>
+  @for (group of visibleMenu(); track group.labelKey) {
+    <mat-expansion-panel class="menu-group mb-1" [expanded]="true" hideToggle="false">
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          @if (group.icon) {
+            <mat-icon class="me-2">{{ group.icon }}</mat-icon>
+          }
+          <span>{{ group.labelKey | translate }}</span>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+
+      @for (item of group.children; track item.labelKey) {
+        <a mat-list-item [routerLink]="item.route" routerLinkActive="active-item">
+          <span matListItemTitle>{{ item.labelKey | translate }}</span>
+        </a>
+      }
+    </mat-expansion-panel>
+  }
+</mat-nav-list>

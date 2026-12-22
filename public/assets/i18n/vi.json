@@ -29,6 +29,20 @@
       "CONNECTION_REFUSED": "Không thể kết nối đến máy chủ, vui lòng thử lại sau"
     }
   },
+  "MENU": {
+    "GROUP": {
+      "MASTER": "Dữ liệu chính",
+      "GAME": "Trò chơi",
+      "TOOL": "Công cụ"
+    },
+    "ITEM": {
+      "GAME_MASTER": "Dữ liệu trò chơi",
+      "GAME_EVENT_MASTER": "Dữ liệu sự kiện trò chơi",
+      "GAME_EVENT_TRACKER": "Theo dõi sự kiện trò chơi",
+      "REDUCE_PDF_FILE_SIZE": "Giảm dung lượng file PDF",
+      "REDUCE_IMAGE_FILE_SIZE": "Giảm dung lượng file ảnh"
+    }
+  },
   "LOGIN": {
     "TITLE": "Đăng nhập",
     "EMAIL": "Địa chỉ email",

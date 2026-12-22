@@ -13,3 +13,15 @@
   z-index: 999;
   cursor: not-allowed;
 }
+
+.app-container {
+  height: calc(100vh - 64px);
+}
+
+mat-sidenav-container mat-sidenav-content {
+  display: flex;
+}
+
+mat-sidenav {
+  width: 260px;
+}

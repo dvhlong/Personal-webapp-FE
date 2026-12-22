@@ -27,12 +27,22 @@ export const NOTIFY_STATUS = {
   WARNING: 'warning'
 }
 
+export const ROLE = {
+  ADMIN: 'admin',
+  USER: 'user'
+}
+
 export const ROUTES = {
   LOGIN: 'login',
   REGISTER: 'register',
   FORGOT_PASSWORD: 'forgot-password',
   HOME: 'home',
   SYSTEM_ERROR: 'system-error',
+  GAME_MASTER: 'game-master',
+  GAME_EVENT_MASTER: 'game-event-master',
+  GAME_EVENT_TRACKER: 'game-event-tracker',
+  REDUCE_PDF_FILE_SIZE: 'reduce-pdf-file-size',
+  REDUCE_IMAGE_FILE_SIZE: 'reduce-pdf-file-size'
 };
 
 export const API = {
@@ -71,6 +81,20 @@ export const I18N = {
       EQUAL_LENGTH: 'MESSAGE.ERROR.EQUAL_LENGTH',
       ALPHANUMERIC_INVALID: 'MESSAGE.ERROR.ALPHANUMERIC_INVALID',
       CONNECTION_REFUSED: 'MESSAGE.ERROR.CONNECTION_REFUSED',
+    }
+  },
+  MENU: {
+    GROUP: {
+      MASTER: "MENU.GROUP.MASTER",
+      GAME: "MENU.GROUP.GAME",
+      TOOL: "MENU.GROUP.TOOL"
+    },
+    ITEM: {
+      GAME_MASTER: "MENU.ITEM.GAME_MASTER",
+      GAME_EVENT_MASTER: "MENU.ITEM.GAME_EVENT_MASTER",
+      GAME_EVENT_TRACKER: "MENU.ITEM.GAME_EVENT_TRACKER",
+      REDUCE_PDF_FILE_SIZE: 'MENU.ITEM.REDUCE_PDF_FILE_SIZE',
+      REDUCE_IMAGE_FILE_SIZE: 'MENU.ITEM.REDUCE_IMAGE_FILE_SIZE'
     }
   },
   LOGIN: {
@@ -117,3 +141,37 @@ export const I18N = {
     WELCOME: 'HOME.WELCOME'
   }
 }
+
+export interface MenuItem {
+  labelKey: string;
+  icon?: string;
+  route?: string;
+  role?: string;
+  children?: MenuItem[];
+}
+
+export const MENU: MenuItem[] = [
+  {
+    labelKey: I18N.MENU.GROUP.MASTER,
+    icon: 'storage',
+    children: [
+      { labelKey: I18N.MENU.ITEM.GAME_MASTER, route: ROUTES.GAME_MASTER, role: ROLE.ADMIN },
+      { labelKey: I18N.MENU.ITEM.GAME_EVENT_MASTER, route: ROUTES.GAME_EVENT_MASTER, role: ROLE.ADMIN },
+    ],
+  },
+  {
+    labelKey: I18N.MENU.GROUP.GAME,
+    icon: 'sports_esports',
+    children: [
+      { labelKey: I18N.MENU.ITEM.GAME_EVENT_TRACKER, route: ROUTES.GAME_EVENT_TRACKER, role: ROLE.USER },
+    ],
+  },
+  {
+    labelKey: I18N.MENU.GROUP.TOOL,
+    icon: "home_repair_service",
+    children: [
+      { labelKey: I18N.MENU.ITEM.REDUCE_PDF_FILE_SIZE, route: ROUTES.REDUCE_PDF_FILE_SIZE, role: ROLE.USER },
+      { labelKey: I18N.MENU.ITEM.REDUCE_IMAGE_FILE_SIZE, route: ROUTES.REDUCE_IMAGE_FILE_SIZE, role: ROLE.USER },
+    ],
+  }
+];

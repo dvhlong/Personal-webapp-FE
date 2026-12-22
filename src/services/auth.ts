@@ -7,9 +7,7 @@ import { Router } from '@angular/router';
 export interface LoginResponse {
   accessToken: string;
   refreshToken: string;
-  name: string;
-  email: string;
-  roles: string[];
+  loginInfo: LoginInfo;
 }
 
 export interface LoginInfo {
@@ -26,6 +24,11 @@ export class AuthService {
   ) {}
 
   readonly loginInfo = signal<LoginInfo | null>(null);
+
+  hasRole(role: string): boolean {
+    const info = this.loginInfo();
+    return info?.roles?.includes(role) ?? false;
+  }
 
   login(email: string, password: string) {
     return this.api.post<LoginResponse>(API.END_POINT.LOGIN, { email, password }).pipe(
@@ -58,11 +61,7 @@ export class AuthService {
   public saveTokens(res: LoginResponse) {
     document.cookie = `accessToken=${res.accessToken}; path=/; SameSite=Strict`;
     document.cookie = `refreshToken=${res.refreshToken}; path=/; SameSite=Strict`;
-    this.loginInfo.set({
-      name: res.name,
-      email: res.email,
-      roles: res.roles
-    });
+    this.loginInfo.set(res.loginInfo);
   }
 
   fetchMe() {

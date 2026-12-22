@@ -29,6 +29,20 @@
       "CONNECTION_REFUSED": "Cannot connect to the server, please try again later"
     }
   },
+  "MENU": {
+    "GROUP": {
+      "MASTER": "Master data",
+      "GAME": "Game",
+      "TOOL": "Tool"
+    },
+    "ITEM": {
+      "GAME_MASTER": "Game master",
+      "GAME_EVENT_MASTER": "Game event master",
+      "GAME_EVENT_TRACKER": "Game event tracker",
+      "REDUCE_PDF_FILE_SIZE": "Reduce PDF file size",
+      "REDUCE_IMAGE_FILE_SIZE": "Reduce Image file size"
+    }
+  },
   "LOGIN": {
     "TITLE": "Login",
     "EMAIL": "Email address",

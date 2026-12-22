@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -7,6 +7,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { ThemeService } from '../../services/theme';
 import { LanguageService } from '../../services/language';
 import { AuthService } from '../../services/auth';
+import { SideBarService } from '../../services/sidebar';
 
 @Component({
   selector: 'app-header',
@@ -27,6 +28,7 @@ export class HeaderComponent {
     public lang: LanguageService,
     public auth: AuthService
   ) {}
+  sideBar = inject(SideBarService);
 
   logout() {
     this.auth.logout();
