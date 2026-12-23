@@ -8,6 +8,8 @@ import { ThemeService } from '../../services/theme';
 import { LanguageService } from '../../services/language';
 import { AuthService } from '../../services/auth';
 import { SideBarService } from '../../services/sidebar';
+import { COMMON } from '../../constants/app.const';
+import { HeaderService } from '../../services/header';
 
 @Component({
   selector: 'app-header',
@@ -29,6 +31,7 @@ export class HeaderComponent {
     public auth: AuthService
   ) {}
   sideBar = inject(SideBarService);
+  header = inject(HeaderService);
 
   logout() {
     this.auth.logout();

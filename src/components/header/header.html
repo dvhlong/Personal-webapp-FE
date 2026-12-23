@@ -2,9 +2,13 @@
   <span>My App</span>
 
   @if (auth.loginInfo() !== null) {
-    <button class="ms-1" mat-icon-button (click)="sideBar.toggleMenu()" []>
+    <button class="mx-1" mat-icon-button (click)="sideBar.toggleMenu()" []>
       <mat-icon>{{'menu'}}</mat-icon>
     </button>
+  }
+
+  @if (auth.loginInfo() !== null) {
+    <span class="screen-name">{{ header.screenTitle() | translate}}</span>
   }
 
   <span class="spacer"></span>

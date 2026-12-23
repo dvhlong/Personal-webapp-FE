@@ -84,6 +84,7 @@
     "BACK_TO_LOGIN": "Back to login"
   },
   "HOME": {
+    "TITLE": "Home",
     "WELCOME": "Welcome {{name}}! You are logged in."
   }
 }

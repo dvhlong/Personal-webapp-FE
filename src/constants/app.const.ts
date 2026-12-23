@@ -138,6 +138,7 @@ export const I18N = {
     BACK_TO_LOGIN: 'SYSTEM_ERROR.BACK_TO_LOGIN'
   },
   HOME: {
+    TITLE: 'HOME.TITLE',
     WELCOME: 'HOME.WELCOME'
   }
 }

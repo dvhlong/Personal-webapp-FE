@@ -7,6 +7,7 @@ import { ToastrService } from 'ngx-toastr';
 import { VALIDATION_ERROR_CONFIG } from '../../services/validator';
 import Swal from 'sweetalert2';
 import { ThemeService } from '../../services/theme';
+import { HeaderService } from '../../services/header';
 
 @Directive()
 export abstract class BaseComponent implements OnInit, OnDestroy {
@@ -19,6 +20,7 @@ export abstract class BaseComponent implements OnInit, OnDestroy {
   protected readonly ROUTES = ROUTES;
   protected readonly VALIDATORS = VALIDATORS;
   private readonly theme = inject(ThemeService);
+  protected readonly header = inject(HeaderService);
 
   abstract form: FormGroup;
   errorMessageCode = COMMON.EMPTY_STRING;
@@ -37,6 +39,10 @@ export abstract class BaseComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.fnDestroy();
+  }
+
+  setScreenTitle(screenTitle: string) {
+    this.header.screenTitle.set(screenTitle);
   }
 
   validateField(

@@ -84,6 +84,7 @@
     "BACK_TO_LOGIN": "Quay về trang đăng nhập"
   },
   "HOME": {
+    "TITLE": "Trang chủ",
     "WELCOME": "Chào mừng {{name}}! Bạn đã đăng nhập thành công."
   }
 }
