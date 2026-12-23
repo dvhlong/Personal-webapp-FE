@@ -1,31 +1,50 @@
 <mat-toolbar color="primary">
-  <span>My App</span>
-
   @if (auth.loginInfo() !== null) {
-    <button class="mx-1" mat-icon-button (click)="sideBar.toggleMenu()" []>
+    <a [routerLink]="ROUTES.HOME">
+      <img src="assets/images/dvhlong.jpg" matTooltip="{{I18N.HEADER.TOOLTIP_HOME | translate}}" alt="My App" class="logo" />
+    </a>
+
+    <button class="ms-3" mat-icon-button (click)="sideBar.toggleMenu()" []>
       <mat-icon>{{'menu'}}</mat-icon>
     </button>
+
+    <span class="screen-name ms-3">{{ header.screenTitle() | translate}}</span>
+  } @else {
+    <img src="assets/images/dvhlong.jpg" alt="My App" class="logo" />
   }
 
-  @if (auth.loginInfo() !== null) {
-    <span class="screen-name">{{ header.screenTitle() | translate}}</span>
-  }
+  <span class="spacer mx-3"></span>
 
-  <span class="spacer"></span>
-
-  <mat-select class="mx-3" [value]="lang.current()" (selectionChange)="lang.setLanguage($event.value)">
+  <button matButton [matMenuTriggerFor]="langMenu" matTooltip="{{I18N.HEADER.TOOLTIP_LANGUAGE | translate}}">
+    <mat-icon>{{'language'}}</mat-icon>
+    <span>{{lang.languages.find(v => v.value === lang.current())?.header}}</span>
+  </button>
+  <mat-menu #langMenu="matMenu">
     @for (l of lang.languages; track l.value) {
-      <mat-option [value]="l.value">{{ l.label }}</mat-option>
+      <button mat-menu-item (click)="lang.setLanguage(l.value)">
+        <mat-icon>{{ lang.current() === l.value ? 'check' : '' }}</mat-icon>
+        <span>{{ l.label }}</span>
+      </button>
     }
-  </mat-select>
+  </mat-menu>
 
-  <button mat-icon-button (click)="theme.toggle()">
+  <button class="ms-3" mat-icon-button matTooltip="{{I18N.HEADER.TOOLTIP_THEME | translate}}" (click)="theme.toggle()">
     <mat-icon>{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
   </button>
 
   @if (auth.loginInfo() !== null) {
-    <button class="ms-3" mat-icon-button (click)="logout()" []>
-      <mat-icon>{{'logout'}}</mat-icon>
+    <button class="ms-3" mat-icon-button [matMenuTriggerFor]="accountMenu" matTooltip="{{I18N.HEADER.TOOLTIP_ACCOUNT | translate}}">
+      <mat-icon>{{'account_circle'}}</mat-icon>
     </button>
+    <mat-menu #accountMenu="matMenu">
+      <button mat-menu-item (click)="navigateProfile()">
+        <mat-icon>{{'manage_accounts'}}</mat-icon>
+        <span>{{auth.loginInfo()?.name}}</span>
+      </button>
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>{{'logout'}}</mat-icon>
+        <span>Log out</span>
+      </button>
+    </mat-menu>
   }
 </mat-toolbar>

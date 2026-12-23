@@ -37,6 +37,7 @@ export const ROUTES = {
   REGISTER: 'register',
   FORGOT_PASSWORD: 'forgot-password',
   HOME: 'home',
+  PROFILE: 'profile',
   SYSTEM_ERROR: 'system-error',
   GAME_MASTER: 'game-master',
   GAME_EVENT_MASTER: 'game-event-master',
@@ -96,6 +97,15 @@ export const I18N = {
       REDUCE_PDF_FILE_SIZE: 'MENU.ITEM.REDUCE_PDF_FILE_SIZE',
       REDUCE_IMAGE_FILE_SIZE: 'MENU.ITEM.REDUCE_IMAGE_FILE_SIZE'
     }
+  },
+  HEADER: {
+    TOOLTIP_LANGUAGE: "HEADER.TOOLTIP_LANGUAGE",
+    TOOLTIP_THEME: "HEADER.TOOLTIP_THEME",
+    TOOLTIP_ACCOUNT: "HEADER.TOOLTIP_ACCOUNT",
+    TOOLTIP_HOME: "HEADER.TOOLTIP_HOME"
+  },
+  FOOTER: {
+    COPYRIGHT: "FOOTER.COPYRIGHT"
   },
   LOGIN: {
     TITLE: 'LOGIN.TITLE',

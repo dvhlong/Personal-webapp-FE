@@ -43,6 +43,15 @@
       "REDUCE_IMAGE_FILE_SIZE": "Giảm dung lượng file ảnh"
     }
   },
+  "HEADER": {
+    "TOOLTIP_LANGUAGE": "Đổi ngôn ngữ",
+    "TOOLTIP_THEME": "Đổi chủ đề",
+    "TOOLTIP_ACCOUNT": "Tài khoản của tôi",
+    "TOOLTIP_HOME": "Quay về trang chủ"
+  },
+  "FOOTER": {
+    "COPYRIGHT": "Doan Van Hoang Long. Bản quyền thuộc về tác giả."
+  },
   "LOGIN": {
     "TITLE": "Đăng nhập",
     "EMAIL": "Địa chỉ email",

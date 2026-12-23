@@ -43,6 +43,15 @@
       "REDUCE_IMAGE_FILE_SIZE": "Reduce Image file size"
     }
   },
+  "HEADER": {
+    "TOOLTIP_LANGUAGE": "Change language",
+    "TOOLTIP_THEME": "Change theme",
+    "TOOLTIP_ACCOUNT": "My Account",
+    "TOOLTIP_HOME": "Back to home page"
+  },
+  "FOOTER": {
+    "COPYRIGHT": "Doan Van Hoang Long. All rights reserved."
+  },
   "LOGIN": {
     "TITLE": "Login",
     "EMAIL": "Email address",

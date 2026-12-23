@@ -67,20 +67,25 @@ export abstract class BaseComponent implements OnInit, OnDestroy {
       // Get all the error details for the current validation key from the control's errors object
       const errorValue = errors[validateKey];
 
-      // Set the translated field label in the errorValue for use in the paramsBuilder
-      errorValue.fieldLabel = fieldLabel;
-      // fieldLabelKey is only relevant for FROM_SERVER errors, so we check for that before translating it
-      if (validateKey === VALIDATORS.FROM_SERVER && errorValue?.fieldLabelKey) {
-        errorValue.fieldLabel = this.messageService.translate(errorValue.fieldLabelKey);
-      }
+      // Create context with errorData copy from errorValue then set the translated field label in the context for use in the paramsBuilder
+      const errorData = typeof errorValue === 'object' && errorValue !== null ? errorValue : {};
+      const isFromServer = validateKey === VALIDATORS.FROM_SERVER;
+      const context = {
+        ...errorData,
+        fieldLabel:
+          isFromServer && errorData.fieldLabelKey
+            ? this.messageService.translate(errorData.fieldLabelKey)
+            : fieldLabel,
+      };
 
-      // Get the error message key for the current validation key. If it's a FROM_SERVER error, we use the code from the errorValue; otherwise, we use the i18nKey from the config.
-      const i18nKey = validateKey === VALIDATORS.FROM_SERVER ? errorValue?.code : config.i18nKey;
+      // Get the error message key for the current validation key. If it's a FROM_SERVER error, we use the code from the errorData (errorValue); otherwise, we use the i18nKey from the config.
+      const i18nKey = isFromServer ? errorData.code : config.i18nKey;
 
       if (!i18nKey) continue;
 
-      // If there's a paramsBuilder function defined in the config, we call it with the errorValue to get the parameters for the translation. Otherwise, we set params to undefined.
-      const params = config.paramsBuilder ? config.paramsBuilder(errorValue) : undefined;
+      // If there's a paramsBuilder function defined in the config, we call it with the context (errorValue) to get the parameters for the translation. Otherwise, we set params to undefined.
+      const params = config.paramsBuilder ? config.paramsBuilder(context) : undefined;
+
       return this.messageService.translate(i18nKey, params);
     }
 
